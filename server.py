@@ -76,6 +76,12 @@ PUBLIC_EXT = {".html", ".htm", ".js", ".css", ".json", ".svg", ".png", ".jpg", "
 # 다만 requirements.txt 는 확장자가 .txt 라 목록에 걸리지 않으므로 이름으로 한 번 더 막는다.
 PRIVATE_NAMES = {"requirements.txt", "render.yaml", "procfile", "dockerfile", ".env"}
 
+# 배포 주소가 정해지기 전에 만든 파일에는 canonical·OG·sitemap 자리에 __SITE_URL__ 이 남아 있다.
+# 호스팅이 주는 주소(env 또는 요청 Host)로 서빙할 때 채워 넣어, 빌드를 다시 돌리지 않아도
+# 절대 URL 이 맞게 내보낸다. 저장소를 그대로 Blueprint 로 올렸을 때도 깨지지 않는다.
+SITE_PLACEHOLDER = b"__SITE_URL__"
+SUBST_EXT = {".html", ".htm", ".xml", ".txt", ".js", ".webmanifest", ".json"}
+
 MIME = {
     ".html": "text/html; charset=utf-8",
     ".js": "application/javascript; charset=utf-8",
@@ -306,6 +312,20 @@ class Handler(BaseHTTPRequestHandler):
                     _hits.pop(k, None)
         return True
 
+    def _site_base(self):
+        """서빙 문서에 채워 넣을 절대 주소. env(SITE_URL·RENDER_EXTERNAL_URL) → 요청 Host 순."""
+        env = os.environ.get("SITE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or ""
+        env = env.strip().rstrip("/")
+        if env.startswith("http://") or env.startswith("https://"):
+            return env
+        host = (self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "").split(",")[0].strip()
+        if not host:
+            return ""
+        proto = (self.headers.get("X-Forwarded-Proto") or "https").split(",")[0].strip().lower()
+        if proto not in ("http", "https"):
+            proto = "https"
+        return "%s://%s" % (proto, host)
+
     def _static(self, path):
         if path in ("/", "/index.html"):
             path = "/index.html"
@@ -326,6 +346,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, "forbidden", "text/plain; charset=utf-8")
         with open(full, "rb") as fh:
             body = fh.read()
+        if ext in SUBST_EXT and SITE_PLACEHOLDER in body:
+            base = self._site_base()
+            if base:
+                body = body.replace(SITE_PLACEHOLDER, base.encode("utf-8"))
         cache = "no-store" if ext in (".html", ".js") else "public, max-age=3600"
         self._send(200, body, MIME.get(ext, "application/octet-stream"), {"Cache-Control": cache})
 
