@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 검색 준비도 진단 — ChatGPT·퍼플렉시티가 읽는 근거 점검 · 온결랩</title>
+<meta name="description" content="우리 사이트가 ChatGPT·퍼플렉시티에게 어떻게 보이는지 60초 안에 점검합니다. 구조화 데이터(JSON-LD)·llms.txt·robots·메타·FAQ를 재고, 바로 붙일 코드를 만들어 드립니다. 무료, 가입 없음.">
+<meta name="author" content="온결랩 Ongyeol Lab">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ongyeol-audit.onrender.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="sitemap" href="sitemap.xml">
+<meta name="theme-color" content="#1D5C4A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온결랩 Ongyeol Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="AI 검색 준비도 진단 — ChatGPT·퍼플렉시티가 읽는 근거 점검 · 온결랩">
+<meta property="og:description" content="주소나 HTML을 넣으면 AI가 읽는 근거 층을 32항목으로 재고, 바로 붙일 코드까지 만들어 드립니다. 무료, 가입 없음.">
+<meta property="og:url" content="https://ongyeol-audit.onrender.com/">
+<meta property="og:image" content="https://ongyeol-audit.onrender.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="진단 결과 예시 — 68점 C등급, 카테고리별 막대와 우선 개선 3가지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 검색 준비도 진단 · 온결랩">
+<meta name="twitter:description" content="32항목으로 AI 검색 준비도를 재고, 바로 붙일 JSON-LD·llms.txt·robots 코드를 만들어 드립니다. 무료, 가입 없음.">
+<meta name="twitter:image" content="https://ongyeol-audit.onrender.com/og-image.png">
+<meta name="twitter:image:alt" content="AI 검색 준비도 진단 결과 예시 화면">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ongyeol-audit.onrender.com/#org",
+      "name": "온결랩",
+      "alternateName": "Ongyeol Lab",
+      "url": "https://ongyeol-audit.onrender.com/",
+      "logo": "https://ongyeol-audit.onrender.com/favicon-180.png",
+      "email": "ongyeollab.official@gmail.com",
+      "description": "소상공인·브랜드가 AI 검색에서 인용될 수 있도록 근거 층을 진단하고 고치는 도구와 서비스를 만듭니다.",
+      "knowsLanguage": ["ko", "en"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ongyeol-audit.onrender.com/#website",
+      "url": "https://ongyeol-audit.onrender.com/",
+      "name": "온결랩 AI 검색 준비도 진단",
+      "inLanguage": "ko",
+      "publisher": { "@id": "https://ongyeol-audit.onrender.com/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ongyeol-audit.onrender.com/#app",
+      "name": "AI 검색 준비도 진단 (GEO·AEO 셀프 진단)",
+      "url": "https://ongyeol-audit.onrender.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "최신 브라우저(JavaScript 필요)",
+      "inLanguage": ["ko", "en"],
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "description": "사이트 주소나 HTML을 넣으면 AI 검색 준비도 32항목을 100점으로 재고, 항목별 근거·우선 개선 3가지·바로 붙일 JSON-LD·llms.txt·robots.txt 코드를 만들어 주는 무료 웹 도구입니다. 가입 없음.",
+      "featureList": [
+        "AI 크롤 접근 점검 (robots.txt·llms.txt·sitemap.xml·AI 봇 허용 여부)",
+        "구조화 데이터(JSON-LD) 점검과 생성",
+        "메타·공유 카드(OG) 점검",
+        "인용 친화 구조 점검 (H1·H2·FAQ·질문형 소제목·본문 길이)",
+        "항목별 근거와 우선 개선 3가지",
+        "인쇄/PDF·HTML·JSON 리포트 저장, 한국어·영어 전환"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": { "@id": "https://ongyeol-audit.onrender.com/#org" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ongyeol-audit.onrender.com/#service",
+      "name": "AI 검색(GEO·AEO) 준비도 진단·개선",
+      "serviceType": "Generative Engine Optimization audit and remediation",
+      "url": "https://ongyeol-audit.onrender.com/",
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "provider": { "@id": "https://ongyeol-audit.onrender.com/#org" },
+      "description": "무료 진단으로 결손 항목을 정리하고, 구조화 데이터·llms.txt·robots·본문 구조를 직접 고쳐 드리거나 매주 다시 재는 일을 맡습니다."
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://ongyeol-audit.onrender.com/#howto",
+      "name": "AI 검색 준비도 진단 쓰는 순서",
+      "url": "https://ongyeol-audit.onrender.com/",
+      "inLanguage": "ko",
+      "totalTime": "PT60S",
+      "tool": [{ "@type": "HowToTool", "name": "웹 브라우저" }],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "페이지 소스 준비",
+          "text": "사이트 주소를 넣거나, 브라우저에서 페이지 소스를 열어(⌘U / Ctrl+U) HTML을 붙여넣습니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "점수와 결손 확인",
+          "text": "점수·등급과 결손 항목을 보고, 기대 점수 상승분 순으로 정렬된 개선안을 확인합니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "코드 붙이기",
+          "text": "JSON-LD·llms.txt·robots.txt를 복사해 사이트에 붙이고, 2주 뒤 같은 방식으로 다시 잽니다."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ongyeol-audit.onrender.com/#faq",
+      "url": "https://ongyeol-audit.onrender.com/",
+      "inLanguage": "ko",
+      "isPartOf": { "@id": "https://ongyeol-audit.onrender.com/#website" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "점수가 낮으면 AI 검색에 안 나오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "점수는 AI가 답할 때 참고할 근거가 얼마나 갖추졌는지를 나타냅니다. 낮아도 인용될 수 있고, 높아도 인용이 보장되지는 않습니다. 이 도구는 무엇이 빠졌는지 알려 주는 용도이고, 노출이나 순위를 약속하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료인가요? 가입도 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무료이고 가입도 없습니다. 지금 이 주소는 정적 배포본이라 HTML 붙여넣기·파일 올리기로 진단합니다. 주소만 넣어 자동으로 읽는 방식은 같은 코드를 서버와 함께 띄웠을 때 동작하고, 채점 엔진과 결과는 두 방식이 같습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 HTML은 어디로 가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "브라우저 안에서만 계산하고 어디로도 보내지 않습니다. 서버 모드에서는 주소를 가져와 진단한 뒤 바로 폐기하며, 입력한 내용을 저장하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ChatGPT가 우리 브랜드를 인용하게 만들 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인용을 보장하는 방법은 없습니다. 대신 인용될 조건은 갖출 수 있습니다 — 크롤러 허용, 구조화 데이터, 질문에 답하는 본문, 명확한 연락·위치 정보. 이 도구가 재는 것이 그 조건들입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결과는 어떻게 남기나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "결과 화면에서 인쇄·PDF로 저장하거나 HTML·JSON 리포트로 내려받을 수 있습니다. 화면과 같은 엔진으로 만든 리포트라 숫자가 어긋나지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#FBFAF6;
+    --card:#FFFFFF;
+    --ink:#191D20;
+    --ink-2:#5D6469;
+    --ink-3:#868C90;
+    --rule:#E2DED4;
+    --rule-2:#EFEBE2;
+    --green:#1D5C4A;
+    --green-soft:#E8F0EC;
+    --sand:#B08A3E;
+    --sand-soft:#F6EEDC;
+    --red:#9E2B1F;
+    --red-soft:#F7E6E2;
+    --ph:#B7B1A3;
+    --bg:#E9E5DB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Hahmlet','Nanum Myeongjo','Batang',serif}
+  .mono{font-family:'JetBrains Mono',ui-monospace,'D2Coding',Menlo,monospace;font-variant-numeric:tabular-nums}
+  .cond{font-family:'Barlow Condensed','Pretendard',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+
+  /* ── chrome ── */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    max-width:900px;margin:0 auto;padding:16px 18px 10px;
+  }
+  .brand{display:flex;align-items:baseline;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:16px}
+  .brand .en{font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.22em;color:var(--ink-3);font-weight:600}
+  .langsw{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:#fff}
+  .langsw button{
+    appearance:none;border:0;background:transparent;padding:5px 11px;font:inherit;font-size:12px;
+    color:var(--ink-2);cursor:pointer;letter-spacing:.02em;
+  }
+  .langsw button.on{background:var(--green);color:#fff;font-weight:700}
+
+  .sheet{
+    max-width:900px;margin:0 auto 40px;background:var(--paper);
+    padding:26px 18px 34px;
+    box-shadow:0 1px 2px rgba(25,29,32,.06),0 18px 40px -30px rgba(25,29,32,.5);
+  }
+  @media(min-width:720px){ .sheet{padding:40px 44px 48px} }
+
+  /* ── hero ── */
+  .hero{border-bottom:2px solid var(--ink);padding-bottom:18px}
+  .eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0}
+  .hero h1{font-family:'Hahmlet','Nanum Myeongjo',serif;font-size:26px;line-height:1.28;letter-spacing:-.025em;font-weight:800;margin:9px 0 8px}
+  @media(min-width:720px){ .hero h1{font-size:32px} }
+  .hero .sub{margin:0;font-size:13.5px;color:var(--ink-2);max-width:58ch}
+
+  /* ── panel / inputs ── */
+  .panel{margin-top:20px}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:16px;overflow-x:auto}
+  .tab{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+    padding:9px 14px 8px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-weight:600;
+  }
+  .tab.on{color:var(--green);border-bottom-color:var(--green)}
+  .pane{display:block}
+  .pane[hidden]{display:none}
+  label{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);margin:0 0 4px;font-weight:600;text-transform:uppercase}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  input[type=url],input[type=text],textarea{
+    width:100%;border:1px solid var(--rule);background:#fff;border-radius:4px;padding:11px 12px;
+    font:inherit;font-size:14px;color:var(--ink);outline:none;
+  }
+  input[type=url]:focus,input[type=text]:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  .row input[type=url]{flex:1 1 260px;min-width:0}
+  textarea{resize:vertical;line-height:1.5;font-size:12.5px;font-family:'JetBrains Mono',ui-monospace,'D2Coding',monospace}
+  button.primary{
+    appearance:none;border:0;border-radius:4px;background:var(--green);color:#fff;
+    padding:11px 22px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;
+  }
+  button.primary:hover{background:#174a3b}
+  button.primary[disabled]{opacity:.55;cursor:progress}
+  button.ghost{
+    appearance:none;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink-2);
+    padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;font-weight:600;
+  }
+  button.ghost:hover{border-color:var(--green);color:var(--green)}
+  .hint{font-size:12px;color:var(--ink-3);margin:7px 0 0;line-height:1.55}
+  .hidden,[hidden]{display:none !important}
+  .err{border-left:3px solid var(--red);background:var(--red-soft);padding:10px 12px;font-size:13px;margin:14px 0 0;color:#6d1d14}
+  details.adv{margin-top:16px;border-top:1px solid var(--rule-2);padding-top:12px}
+  details.adv summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);list-style:none}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:'+ ';color:var(--sand);font-weight:700}
+  details.adv[open] summary::before{content:'– '}
+  details.adv .grid{margin-top:10px}
+  details.adv label{margin-top:10px}
+
+  /* ── result ── */
+  .result{margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
+  .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .rhead h2{font-family:'Hahmlet','Nanum Myeongjo',serif;font-size:20px;font-weight:800;margin:0;letter-spacing:-.02em}
+  .rhead .meta{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .rhead .meta code{font-size:11px;color:var(--ink-2);word-break:break-all}
+
+  .scoregrid{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:16px 0 6px;border:1px solid var(--rule);border-radius:5px;padding:16px 16px 14px;background:var(--card)}
+  @media(max-width:520px){ .scoregrid{grid-template-columns:1fr} }
+  .bigscore{display:flex;align-items:baseline;gap:2px;line-height:1}
+  .bigscore .n{font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:700;letter-spacing:-.04em}
+  .bigscore .of{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-3)}
+  .grade{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.18em;font-weight:700;padding:3px 8px;border-radius:3px;margin-left:8px;vertical-align:6px}
+  .gA{background:var(--green);color:#fff}
+  .gB{background:var(--green-soft);color:var(--green)}
+  .gC{background:var(--sand-soft);color:#7C5F22}
+  .gD,.gE{background:var(--red-soft);color:var(--red)}
+  .gdesc{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;max-width:46ch}
+  .stack{font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+
+  .cats{display:grid;gap:7px;margin-top:2px}
+  .cat{display:grid;grid-template-columns:112px 1fr 38px;gap:9px;align-items:center;font-size:12px}
+  .cat .nm{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cat .bar{height:7px;border-radius:99px;background:var(--rule-2);overflow:hidden}
+  .cat .bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+  .cat.low .bar i{background:var(--sand)}
+  .cat.bad .bar i{background:var(--red)}
+  .cat .pc{text-align:right;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-2)}
+
+  .pills{display:flex;gap:16px;margin:14px 0 0;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+  .pills b{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink);margin-right:4px}
+  .pills .p b{color:var(--green)} .pills .pa b{color:var(--sand)} .pills .f b{color:var(--red)} .pills .u b{color:var(--ink-3)}
+
+  .note{font-size:12px;color:var(--ink-3);margin:12px 0 0;line-height:1.6}
+
+  h3.sec{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700;margin:30px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+  h3.sec .n{color:var(--sand);margin-right:7px}
+  .lead{font-size:13px;color:var(--ink-2);margin:0 0 12px;max-width:62ch}
+
+  .fixes{display:grid;gap:9px}
+  @media(min-width:720px){ .fixes{grid-template-columns:repeat(3,1fr)} }
+  .fix{border:1px solid var(--rule);border-left:3px solid var(--sand);border-radius:4px;padding:11px 12px;background:var(--card);min-width:0}
+  .fix .n{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--sand);font-weight:700}
+  .fix .t{font-size:13px;font-weight:700;margin:2px 0 4px;line-height:1.4}
+  .fix .a{font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .fix .e{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:7px}
+
+  table.chk{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 4px}
+  table.chk th{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:5px 6px;border-bottom:1.5px solid var(--ink);font-weight:600}
+  table.chk td{padding:8px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+  table.chk td.st{width:52px;white-space:nowrap}
+  table.chk td.w{width:34px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);white-space:nowrap}
+  .pill{display:inline-block;font-size:10px;font-weight:700;padding:1.5px 6px;border-radius:3px;letter-spacing:.02em;white-space:nowrap}
+  .pill.pass{background:var(--green-soft);color:var(--green)}
+  .pill.partial{background:var(--sand-soft);color:#7C5F22}
+  .pill.fail{background:var(--red-soft);color:var(--red)}
+  .pill.unknown{background:#F0EEE8;color:var(--ink-3)}
+  .chk .ttl{font-weight:700;font-size:12.5px;line-height:1.4}
+  .chk .act{color:var(--ink-2);font-size:11.5px;line-height:1.5;margin-top:2px}
+  .chk .ev{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-3);margin-top:3px;word-break:break-word;line-height:1.45}
+  .catrow td{background:#F7F5EF;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--rule)}
+
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;margin:0 0 4px}
+  @media(min-width:720px){ .facts{grid-template-columns:repeat(3,1fr)} }
+  .fact{border-top:1px solid var(--rule);padding-top:5px;min-width:0}
+  .fact .k{font-family:'Barlow Condensed',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .fact .v{font-size:12px;color:var(--ink);margin-top:1px;word-break:break-word;line-height:1.45}
+
+  .gtabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin:4px 0 12px;overflow-x:auto}
+  .gtab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:inherit;font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-weight:600}
+  .gtab.on{color:var(--green);border-bottom-color:var(--green)}
+  .gbody[hidden]{display:none}
+  .gform{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 12px;margin-bottom:14px}
+  @media(min-width:720px){ .gform{grid-template-columns:repeat(3,1fr)} }
+  .gform .wide{grid-column:1/-1}
+  .gform input,.gform textarea{font-size:12.5px;padding:8px 9px;font-family:inherit}
+  .gform textarea{font-family:'JetBrains Mono',monospace}
+  .faqrow{display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;align-items:start;margin-bottom:6px}
+  .faqrow button{border:1px solid var(--rule);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink-3);font-size:14px;line-height:1;padding:6px 0}
+  .code{border:1px solid var(--rule);border-radius:4px;background:#FCFBF7;margin-bottom:10px;overflow:hidden}
+  .code .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;background:#F4F1E9;border-bottom:1px solid var(--rule)}
+  .code .hd .lbl{font-size:11px;font-weight:700;color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .code .hd .where{font-size:10px;color:var(--ink-3);font-weight:500}
+  .code pre{margin:0;padding:10px 11px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,'D2Coding',monospace;font-size:11px;line-height:1.55;color:#242a2e;white-space:pre;tab-size:2}
+  .copy{appearance:none;border:1px solid var(--rule);background:#fff;border-radius:3px;padding:3px 9px;font:inherit;font-size:10.5px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+  .copy:hover{border-color:var(--green);color:var(--green)}
+  .copy.done{background:var(--green);border-color:var(--green);color:#fff}
+
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+  .disclaim{border-left:3px solid var(--green);background:var(--green-soft);padding:11px 13px;margin:22px 0 0}
+  .disclaim b{display:block;font-size:12px;margin-bottom:3px;color:var(--green)}
+  .disclaim p{margin:0;font-size:11.5px;color:#2e4a41;line-height:1.6}
+
+  .next{margin-top:18px;border:1px solid var(--rule);border-radius:5px;padding:14px 15px;background:var(--card)}
+  .next b{display:block;font-size:13px;margin-bottom:4px}
+  .next p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.6}
+  .next a{color:var(--green)}
+
+  footer.foot{margin-top:34px;border-top:1px solid var(--rule);padding-top:12px;font-size:11px;color:var(--ink-3);line-height:1.7}
+  footer.foot b{color:var(--ink-2)}
+
+  /* ── 정적 본문·FAQ ── JavaScript 없이도 읽히는 부분.
+     첫 방문자와 검색·AI 크롤러가 실제로 읽는 곳이므로 서버 렌더 없이 HTML에 그대로 둔다. */
+  .about,.faq{margin-top:30px;border-top:1px solid var(--rule);padding-top:15px}
+  .about h2,.faq h2{font-family:'Hahmlet','Nanum Myeongjo',serif;font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 7px}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:640px){ .about-grid{grid-template-columns:1fr 1fr;gap:22px} }
+  .about ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+  .about li{margin-bottom:6px}
+  .about ol{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+  .about ol li{margin-bottom:6px}
+  .faq details{border-bottom:1px solid var(--rule-2);padding:9px 0}
+  .faq details:first-of-type{border-top:1px solid var(--rule-2)}
+  .faq summary{cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;line-height:1.45}
+  .faq summary h3{display:inline;margin:0;font:inherit;color:inherit}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:'Q ';color:var(--sand);font-weight:800;margin-right:2px}
+  .faq details p{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.65;max-width:66ch}
+  .faq details[open] summary{color:var(--green)}
+
+  /* ── print ── */
+  @media print{
+    @page{ size:A4; margin:14mm 13mm; }
+    body{background:#fff;font-size:10.5pt}
+    .top,.pane,.tabs,.adv,.actions,.langsw,#input-panel{display:none !important}
+    .sheet{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+    .result{border-top:1px solid #000;margin-top:0;padding-top:8px}
+    h3.sec{margin-top:16px;break-after:avoid}
+    .fixes{grid-template-columns:repeat(3,1fr)}
+    .fix,table.chk tr,.code,.disclaim{break-inside:avoid}
+    .gform{display:none !important}
+    .code pre{white-space:pre-wrap;word-break:break-word;font-size:8pt}
+    .gtabs{display:none}
+    .gbody[hidden]{display:block !important}
+    footer.foot{position:fixed;bottom:0;left:0;right:0;font-size:8pt;border-top:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">온결랩 <span class="en">Ongyeol Lab</span></div>
+  <div class="langsw" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" class="on">한국어</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</div>
+
+<main class="sheet">
+  <section class="hero">
+    <p class="eyebrow" data-i18n="meta.brandline">온결랩 · GEO/AEO 셀프 진단</p>
+    <h1 data-i18n="ui.hero">우리 사이트가 AI에게 어떻게 보이는지, 60초 안에.</h1>
+    <p class="sub" data-i18n="ui.heroSub">주소를 넣으면 ChatGPT·퍼플렉시티가 인용할 근거 층(구조화 데이터·llms.txt·robots·메타·FAQ)을 점검하고, 바로 붙일 코드까지 만들어 드립니다. 가입 없음, 무료.</p>
+  </section>
+
+  <section class="panel" id="input-panel">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-mode="url" role="tab" data-i18n="ui.modeUrl">주소로 진단</button>
+      <button type="button" class="tab" data-mode="html" role="tab" data-i18n="ui.modeHtml">HTML 붙여넣기</button>
+      <button type="button" class="tab" data-mode="file" role="tab" data-i18n="ui.modeFile">파일 올리기</button>
+    </div>
+
+    <div class="pane" data-pane="url">
+      <label for="url-input" data-i18n="ui.urlLabel">사이트 주소</label>
+      <div class="row">
+        <input id="url-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com">
+        <button type="button" id="run-btn" class="primary" data-i18n="ui.run">진단 시작</button>
+      </div>
+      <p class="hint" id="url-hint"></p>
+    </div>
+
+    <div class="pane" data-pane="html" hidden>
+      <label for="html-input" data-i18n="ui.htmlLabel">페이지 소스(HTML)를 붙여넣으세요</label>
+      <textarea id="html-input" rows="8" spellcheck="false"></textarea>
+      <div style="margin-top:10px">
+        <label for="html-url-input" data-i18n="ui.urlLabel">사이트 주소</label>
+        <input id="html-url-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button type="button" id="run-html" class="primary" data-i18n="ui.run">진단 시작</button>
+        <button type="button" id="sample-btn" class="ghost" data-i18n="ui.sample">예시로 보기</button>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="file" hidden>
+      <label for="file-input" data-i18n="ui.fileLabel">저장한 HTML 파일</label>
+      <input id="file-input" type="file" accept=".html,.htm,text/html">
+      <p class="hint" data-i18n="ui.fileHint">.html / .htm 파일. 페이지를 '다른 이름으로 저장'한 파일도 됩니다.</p>
+      <button type="button" id="run-file" class="primary" data-i18n="ui.run" style="margin-top:8px">진단 시작</button>
+    </div>
+
+    <details class="adv">
+      <summary data-i18n="ui.advToggle">고급: robots.txt · llms.txt · sitemap.xml 함께 넣기</summary>
+      <p class="hint" data-i18n="ui.advHint">비워 두면 그 항목은 '미확인'으로 남고 점수 계산에서 빠집니다. 추정해서 채우지 않습니다.</p>
+      <label for="robots-input">robots.txt</label>
+      <textarea id="robots-input" rows="4" spellcheck="false" placeholder="User-agent: *&#10;Allow: /"></textarea>
+      <label for="llms-input">llms.txt</label>
+      <textarea id="llms-input" rows="4" spellcheck="false" placeholder="# 브랜드명&#10;&#10;> 한 문장 설명"></textarea>
+      <label for="sitemap-input">sitemap.xml</label>
+      <textarea id="sitemap-input" rows="3" spellcheck="false" placeholder="&lt;urlset ...&gt;"></textarea>
+    </details>
+
+    <p class="err" id="error-box" role="alert" hidden></p>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <section class="about" aria-labelledby="measure-h">
+    <div class="about-grid">
+      <div>
+        <h2 id="measure-h" data-i18n="ui.measureTitle">이 도구가 재는 것</h2>
+        <p class="lead" data-i18n="ui.measureLead">AI가 답할 때 근거로 삼는 층을 잽니다. AI 답변 자체가 아니라, 답에 붙을 재료가 갖춰졌는지입니다.</p>
+        <ul>
+          <li data-i18n="ui.measure1">AI 크롤 접근 — robots.txt가 GPTBot·ClaudeBot·PerplexityBot을 막고 있지 않은지, llms.txt와 sitemap.xml이 있는지</li>
+          <li data-i18n="ui.measure2">구조화 데이터 — JSON-LD 문법과 Organization·LocalBusiness·Product·FAQPage 같은 핵심 엔티티</li>
+          <li data-i18n="ui.measure3">메타와 공유 카드 — title·description 길이, canonical, og:image가 실제로 뜨는지</li>
+          <li data-i18n="ui.measure4">인용 친화 구조 — H1 하나, H2 구조, 질문형 소제목, FAQ, 목록과 표, 본문 분량</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="not-h" data-i18n="ui.notTitle">재지 않는 것</h2>
+        <p class="lead" data-i18n="ui.notLead">점수를 결과의 약속으로 오해하지 않도록, 재지 않는 것을 먼저 밝힙니다.</p>
+        <ul>
+          <li data-i18n="ui.not1">AI 답변 자체 — 모델과 시점마다 답이 달라 점수로 만들 수 없습니다</li>
+          <li data-i18n="ui.not2">노출과 순위 — 점수는 인용될 조건이지 결과의 보장이 아닙니다</li>
+          <li data-i18n="ui.not3">콘텐츠의 사실 여부와 품질 — 사람이 판단할 몫입니다</li>
+          <li data-i18n="ui.not4">확인할 수 없는 항목 — robots.txt·llms.txt·sitemap.xml을 못 받으면 추정하지 않고 '미확인'으로 남겨 분모에서 뺍니다</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="how-h">
+    <h2 id="how-h" data-i18n="ui.howTitle">쓰는 순서</h2>
+    <ol>
+      <li data-i18n="ui.how1">사이트 주소를 넣거나, 브라우저에서 페이지 소스를 열어(⌘U / Ctrl+U) HTML을 붙여넣습니다. robots.txt·llms.txt·sitemap.xml은 '고급'에 함께 넣으면 정확해집니다.</li>
+      <li data-i18n="ui.how2">점수·등급과 결손 항목을 봅니다. 개선안은 '기대 점수 상승분' 순으로 정렬되고, 1주 이내·1~2주·1개월로 나뉩니다.</li>
+      <li data-i18n="ui.how3">'바로 붙일 코드'에서 JSON-LD·llms.txt·robots.txt를 복사해 사이트에 붙입니다. 2주 뒤 같은 방식으로 다시 재면 변화가 숫자로 남습니다.</li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="ui.faqTitle">자주 묻는 질문</h2>
+    <details>
+      <summary><h3 data-i18n="ui.faq1q">점수가 낮으면 AI 검색에 안 나오나요?</h3></summary>
+      <p data-i18n="ui.faq1a">점수는 AI가 답할 때 참고할 근거가 얼마나 갖춰졌는지를 나타냅니다. 낮아도 인용될 수 있고, 높아도 인용이 보장되지는 않습니다. 이 도구는 무엇이 빠졌는지 알려 주는 용도이고, 노출이나 순위를 약속하지 않습니다.</p>
+    </details>
+    <details>
+      <summary><h3 data-i18n="ui.faq2q">무료인가요? 가입도 해야 하나요?</h3></summary>
+      <p data-i18n="ui.faq2a">무료이고 가입도 없습니다. 지금 이 주소는 정적 배포본이라 'HTML 붙여넣기 / 파일 올리기'로 진단합니다. 주소만 넣어 자동으로 읽는 방식은 같은 코드를 서버와 함께 띄웠을 때 동작하고, 채점 엔진과 결과는 두 방식이 같습니다.</p>
+    </details>
+    <details>
+      <summary><h3 data-i18n="ui.faq3q">입력한 HTML은 어디로 가나요?</h3></summary>
+      <p data-i18n="ui.faq3a">브라우저 안에서만 계산하고 어디로도 보내지 않습니다. 서버 모드에서는 주소를 가져와 진단한 뒤 바로 폐기하며, 입력한 내용을 저장하지 않습니다.</p>
+    </details>
+    <details>
+      <summary><h3 data-i18n="ui.faq4q">ChatGPT가 우리 브랜드를 인용하게 만들 수 있나요?</h3></summary>
+      <p data-i18n="ui.faq4a">인용을 보장하는 방법은 없습니다. 대신 인용될 조건은 갖출 수 있습니다 — 크롤러 허용, 구조화 데이터, 질문에 답하는 본문, 명확한 연락·위치 정보. 이 도구가 재는 것이 그 조건들입니다.</p>
+    </details>
+    <details>
+      <summary><h3 data-i18n="ui.faq5q">결과는 어떻게 남기나요?</h3></summary>
+      <p data-i18n="ui.faq5a">결과 화면에서 인쇄·PDF로 저장하거나 HTML·JSON 리포트로 내려받을 수 있습니다. 화면과 같은 엔진으로 만든 리포트라 숫자가 어긋나지 않습니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <b>온결랩 Ongyeol Lab</b> · <span data-i18n="ui.footerNote">무료 · 가입 없음 · 입력한 HTML은 이 브라우저 안에서만 처리됩니다.</span><br>
+    <span data-i18n="ui.contactLabel">물어보실 것</span>: <a href="mailto:ongyeollab.official@gmail.com">ongyeollab.official@gmail.com</a> ·
+    <a href="privacy.html" data-i18n="ui.privacyLink">개인정보처리방침</a>
+  </footer>
+</main>
+
+<noscript><p style="max-width:900px;margin:0 auto 40px;padding:12px 18px;background:#F7E6E2;color:#6d1d14;font-family:sans-serif">자바스크립트가 꺼져 있어 진단을 실행할 수 없습니다.</p></noscript>
+
+<script src="geo-analyzer.js"></script>
+<script src="geo-i18n.js"></script>
+<script src="geo-ui.js"></script>
+</body>
+</html>

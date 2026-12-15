@@ -1,0 +1,37 @@
+# 온결랩 GEO/AEO 셀프 진단 — robots.txt
+# 정적 사이트, 비공개 구역 없음. 공개된 것은 모두 크롤링되도록 둔다.
+# 특히 AI 크롤러는 일부러 허용한다 — 이 도구의 존재 이유가 'AI가 읽는 근거 층'이고,
+# 우리가 그 층을 팔면서 스스로 막고 있으면 말이 되지 않는다.
+# https://ongyeol-audit.onrender.com 은 tools/make-deploy.py --site-url 이 실제 주소로 바꾼다.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://ongyeol-audit.onrender.com/sitemap.xml

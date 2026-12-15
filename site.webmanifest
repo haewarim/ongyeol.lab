@@ -1,0 +1,15 @@
+{
+  "name": "온결랩 AI 검색 준비도 진단",
+  "short_name": "GEO 진단",
+  "description": "우리 사이트가 AI에게 어떻게 읽히는지 32항목으로 점검하고, 바로 붙일 JSON-LD·llms.txt·robots 코드를 만듭니다. 무료, 가입 없음.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBFAF6",
+  "theme_color": "#1D5C4A",
+  "lang": "ko",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "favicon-180.png", "type": "image/png", "sizes": "180x180", "purpose": "any" }
+  ]
+}
