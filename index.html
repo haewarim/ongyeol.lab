@@ -379,6 +379,11 @@
   .fk[data-status="pass"] .fk-issue{background:#F7F5EF;color:var(--ink-2)}
   .fk-why{margin:0 0 8px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
   .fk-code{margin-bottom:0}
+  .share{border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:5px;background:var(--card);padding:12px 13px;margin-top:14px;min-width:0}
+  .sh-hd b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px;line-height:1.35}
+  .sh-hd p{margin:0 0 10px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .sh-code{margin-bottom:8px}
+  .sh-code pre{white-space:pre-wrap;word-break:break-word}
   .code{border:1px solid var(--rule);border-radius:4px;background:#FCFBF7;margin-bottom:10px;overflow:hidden}
   .code .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;background:#F4F1E9;border-bottom:1px solid var(--rule)}
   .code .hd .lbl{font-size:11px;font-weight:700;color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -431,7 +436,7 @@
     .result{border-top:1px solid #000;margin-top:0;padding-top:8px}
     h3.sec{margin-top:16px;break-after:avoid}
     .fixes{grid-template-columns:repeat(3,1fr)}
-    .fix,table.chk tr,.code,.disclaim,.fk{break-inside:avoid}
+    .fix,table.chk tr,.code,.disclaim,.fk,.share{break-inside:avoid}
     .gform{display:none !important}
     .code pre{white-space:pre-wrap;word-break:break-word;font-size:8pt}
     .gtabs{display:none}
@@ -560,6 +565,7 @@
       <li data-i18n="ui.how1">사이트 주소를 넣거나, 브라우저에서 페이지 소스를 열어(⌘U / Ctrl+U) HTML을 붙여넣습니다. robots.txt·llms.txt·sitemap.xml은 '고급'에 함께 넣으면 정확해집니다.</li>
       <li data-i18n="ui.how2">점수·등급과 결손 항목을 봅니다. 개선안은 '기대 점수 상승분' 순으로 정렬되고, 1주 이내·1~2주·1개월로 나뉩니다.</li>
       <li data-i18n="ui.how3">'맞춤 수정 코드'에서 이 사이트용으로 만든 JSON-LD·llms.txt·robots.txt를 복사해 사이트에 붙입니다. 2주 뒤 같은 방식으로 다시 재면 변화가 숫자로 남습니다.</li>
+      <li data-i18n="ui.how4">'공유용 진단 요약'에서 점수·항목별 점수·고칠 3가지를 Markdown이나 일반 텍스트로 한 번에 복사해 클라이언트·대행사·팀에 그대로 보낼 수 있습니다.</li>
     </ol>
   </section>
 

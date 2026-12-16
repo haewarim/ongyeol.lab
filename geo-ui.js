@@ -120,6 +120,93 @@
     return t("summaryTpl." + g, vars);
   }
 
+  /* -------------------------------------------------- shareable summary text */
+
+  function isoDay() {
+    try {
+      var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    } catch (e) { return ""; }
+  }
+
+  function toolUrl() {
+    try {
+      var loc = win && win.location;
+      var href = loc && (loc.href || loc.origin);
+      if (href) return String(href).split("#")[0].split("?")[0];
+    } catch (e) { /* 브라우저 밖이면 넣지 않는다 */ }
+    return "";
+  }
+
+  function shareCats(res) {
+    var d = dict();
+    return Object.keys(d.cats).map(function (k) {
+      var c = res.categories[k] || {};
+      return { label: d.cats[k][0], score: c.score == null ? null : c.score };
+    });
+  }
+
+  function catScoreText(c) { return c.score == null ? "–" : String(c.score); }
+
+  function shareMarkdown(res) {
+    var out = [];
+    out.push("## " + t("share.headline", { score: res.score, grade: res.grade }) + (res.url ? " — " + res.url : ""));
+    out.push(t("share.dateLine", { date: isoDay() }) + " · " + t("ui.measured", { m: Math.round(res.measuredMax), u: res.unknownCount }));
+    out.push("");
+    out.push("- " + t("share.countsLine", {
+      pass: res.counts.pass, partial: res.counts.partial, fail: res.counts.fail, unknown: res.counts.unknown,
+    }));
+    out.push("");
+    out.push("**" + t("share.catsHeading") + "**");
+    shareCats(res).forEach(function (c) { out.push("- " + c.label + " " + catScoreText(c)); });
+    out.push("");
+    out.push("**" + t("ui.topFixes") + "**");
+    if (!res.topFixes.length) out.push("- " + t("share.noFix"));
+    res.topFixes.forEach(function (f, i) {
+      out.push((i + 1) + ". **" + checkText(f.id, 0) + "** (+" + f.impact + " · " + effortLabel(f.effort) + ")");
+      out.push("   " + checkText(f.id, 2));
+    });
+    out.push("");
+    out.push("> " + t("share.disclaimer"));
+    var u = toolUrl();
+    if (u) out.push("> " + u);
+    return out.join("\n");
+  }
+
+  function sharePlain(res) {
+    var out = [];
+    out.push(t("share.headline", { score: res.score, grade: res.grade }) + (res.url ? " — " + res.url : ""));
+    out.push(t("share.dateLine", { date: isoDay() }) + " · " + t("ui.measured", { m: Math.round(res.measuredMax), u: res.unknownCount }));
+    out.push(t("share.countsLine", {
+      pass: res.counts.pass, partial: res.counts.partial, fail: res.counts.fail, unknown: res.counts.unknown,
+    }));
+    out.push("");
+    out.push(t("share.catsHeading"));
+    shareCats(res).forEach(function (c) { out.push("  " + c.label + ": " + catScoreText(c)); });
+    out.push("");
+    out.push(t("ui.topFixes"));
+    if (!res.topFixes.length) out.push("  " + t("share.noFix"));
+    res.topFixes.forEach(function (f, i) {
+      out.push("  " + (i + 1) + ". " + checkText(f.id, 0) + " (+" + f.impact + " · " + effortLabel(f.effort) + ")");
+      out.push("     " + checkText(f.id, 2));
+    });
+    out.push("");
+    out.push(t("share.disclaimer"));
+    var u = toolUrl();
+    if (u) out.push(u);
+    return out.join("\n");
+  }
+
+  function shareBlock(res) {
+    return '<div class="share">' +
+      '<div class="sh-hd"><b>' + esc(t("share.title")) + '</b>' +
+      '<p>' + esc(t("share.sub")) + '</p></div>' +
+      codeBox(t("share.mdLabel"), "", shareMarkdown(res), "sh-code") +
+      codeBox(t("share.txtLabel"), "", sharePlain(res), "sh-code") +
+      '<p class="note">' + esc(t("share.note")) + '</p>' +
+      '</div>';
+  }
+
   /* ------------------------------------------------------------ score block */
 
   function scoreBlock(res) {
@@ -420,7 +507,7 @@
       '<button type="button" id="reset-btn" class="ghost">' + esc(t("ui.reset")) + '</button>' +
       '</div>';
 
-    el.innerHTML = head + scoreBlock(res) + summary +
+    el.innerHTML = head + scoreBlock(res) + summary + shareBlock(res) +
       fixesBlock(res) + fixKitBlock(res) + checklistBlock(res) + factsBlock(res) + generatorsBlock(res) +
       disclaim + next + actions;
     show(el, true);
@@ -642,7 +729,7 @@
     var res = state.result, d = dict();
     if (!res) return "";
     var src = genSources(res);
-    var date = new Date().toISOString().slice(0, 10);
+    var date = isoDay();
     var rows = "";
     var byCat = {};
     res.checks.forEach(function (c) { (byCat[c.cat] = byCat[c.cat] || []).push(c); });
@@ -699,6 +786,7 @@
       '<div class="big">' + res.score + '<span class="of">/100</span><span class="grade">' + res.grade + '</span></div>' +
       '<p>' + esc(summaryLine(res)) + '</p>' +
       '<p class="meta">' + esc(t("ui.measured", { m: Math.round(res.measuredMax), u: res.unknownCount })) + '</p>' +
+      '<h2>' + esc(t("share.title")) + '</h2><pre>' + esc(shareMarkdown(res)) + '</pre>' +
       '<h2>' + esc(t("ui.topFixes")) + '</h2>' +
       res.topFixes.map(function (f, i) {
         return '<div class="fix"><b>' + (i + 1) + '. ' + esc(checkText(f.id, 0)) + '</b> <span class="meta">(+' +
@@ -1315,6 +1403,9 @@
       scoreBlock: scoreBlock,
       checklistBlock: checklistBlock,
       fixesBlock: fixesBlock,
+      shareBlock: shareBlock,
+      shareMarkdown: shareMarkdown,
+      sharePlain: sharePlain,
       fixKitBlock: fixKitBlock,
       fixKitIssue: fixKitIssue,
       fixKitItems: fixKitItems,
