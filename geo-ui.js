@@ -112,10 +112,12 @@
   function summaryLine(res) {
     var g = res.grade;
     var topId = res.topFixes.length ? res.topFixes[0].id : "";
-    return t("summaryTpl." + g, {
+    var vars = {
       name: res.facts.title || res.url || "이 사이트",
       top: topId ? checkText(topId, 0) : "-",
-    });
+    };
+    if (!topId && g === "A") return t("summaryTpl.A_nofix", vars);
+    return t("summaryTpl." + g, vars);
   }
 
   /* ------------------------------------------------------------ score block */

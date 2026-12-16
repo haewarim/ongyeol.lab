@@ -335,6 +335,7 @@
         "문의 페이지 링크를 모든 페이지 하단에 두고, Organization 스키마에도 전화·이메일을 넣습니다."],
     },
     summaryTpl: {
+      A_nofix: "{name}은(는) 기술 조건이 이미 갖춰져 있습니다. 남은 것은 콘텐츠의 깊이(질문·사례·수치)와 외부 언급입니다 — 사람이 쓰는 일입니다.",
       A: "{name}은(는) 기술 조건이 이미 갖춰져 있습니다. 이제 남은 것은 AI가 인용할 '문장'입니다 — {top}.",
       B: "{name}은(는) 뼈대는 있습니다. 다만 {top} 이(가) 비어 있어 AI가 요약할 재료가 부족합니다.",
       C: "{name}은(는) 절반쯤 준비됐습니다. 가장 큰 구멍은 {top} 입니다.",
@@ -618,6 +619,7 @@
       contact_link: ["Contact paths are visible", "AI often answers with how to reach you. That needs tel:/mailto: links and the schema contact facts together.", "Link a contact page from every footer, and put phone/email in Organization schema."],
     },
     summaryTpl: {
+      A_nofix: "{name} already meets the technical conditions. What remains is depth of content (questions, cases, numbers) and third-party mentions — work people do.",
       A: "{name} already meets the technical conditions. What remains is the prose AI can quote — {top}.",
       B: "{name} has the skeleton. But {top} is empty, so AI has little to summarise.",
       C: "{name} is about half ready. The biggest hole is {top}.",
