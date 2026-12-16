@@ -29,12 +29,14 @@
 - 비용: 무료. 계정·가입·결제 없음
 - 언어: 한국어, 영어
 - 결과물: 화면 점수, 항목별 근거, 우선 개선 3가지, 붙일 코드, 인쇄/PDF·HTML·JSON 리포트
-- 지금 공개된 주소는 정적 배포본이라 'HTML 붙여넣기 / 파일 올리기'로 진단합니다.
-  주소를 서버가 대신 읽는 방식은 같은 코드를 서버와 함께 띄웠을 때 동작하며, 채점 엔진과 결과는 같습니다.
+- 진단 방식: 주소를 넣으면 서버가 그 공개 페이지만 1회 읽어 진단합니다. HTML 붙여넣기·파일 올리기도
+  같은 채점 엔진으로 동작하며 결과는 같습니다.
+- 실전 가이드: AI 검색 인용 체크리스트 7가지, robots.txt AI 봇 기준, JSON-LD 3종(@graph) 붙여넣기 방법
 
 ## 링크
 
 - [진단 도구 열기](https://ongyeol-audit.onrender.com/)
+- [AI 검색 인용 가이드](https://ongyeol-audit.onrender.com/guide.html)
 - [개인정보처리방침](https://ongyeol-audit.onrender.com/privacy.html)
 - [자주 묻는 질문](https://ongyeol-audit.onrender.com/#faq-h)
 - [이 도구가 재는 것](https://ongyeol-audit.onrender.com/#measure-h)

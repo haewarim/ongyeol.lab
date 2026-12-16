@@ -242,6 +242,20 @@
   .tab.on{color:var(--green);border-bottom-color:var(--green)}
   .pane{display:block}
   .pane[hidden]{display:none}
+
+  /* ── one-click sample presets ── */
+  .presets{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 16px}
+  @media(min-width:640px){ .presets{grid-template-columns:repeat(3,1fr)} }
+  .presets-head{grid-column:1/-1;margin:0 0 2px}
+  .presets-label{display:block;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .presets-note{display:block;font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+  .preset{appearance:none;display:block;text-align:left;border:1px solid var(--rule);border-radius:5px;background:#fff;padding:10px 12px;font:inherit;cursor:pointer;min-width:0}
+  .preset:hover{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+  .preset .pt{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
+  .preset .pd{display:block;font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+  .guide-cta{margin:14px 0 0;padding:10px 13px;border:1px solid var(--rule);border-left:3px solid var(--sand);background:var(--card);border-radius:4px;font-size:12.5px;line-height:1.55}
+  .guide-cta a{color:var(--green);font-weight:700}
+  .guide-cta .gc-sub{color:var(--ink-2);font-size:11.5px}
   label{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);margin:0 0 4px;font-weight:600;text-transform:uppercase}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
   input[type=url],input[type=text],textarea{
@@ -426,6 +440,7 @@
     <p class="eyebrow" data-i18n="meta.brandline">온결랩 · GEO/AEO 셀프 진단</p>
     <h1 data-i18n="ui.hero">우리 사이트가 AI에게 어떻게 보이는지, 60초 안에.</h1>
     <p class="sub" data-i18n="ui.heroSub">주소를 넣으면 ChatGPT·퍼플렉시티가 인용할 근거 층(구조화 데이터·llms.txt·robots·메타·FAQ)을 점검하고, 바로 붙일 코드까지 만들어 드립니다. 가입 없음, 무료.</p>
+    <div class="guide-cta"><a href="guide.html" data-i18n="ui.guideCta">무료 실전 가이드 — AI 검색(ChatGPT·Perplexity·네이버 Cue)에 인용되는 페이지 체크리스트 7가지</a><br><span class="gc-sub" data-i18n="ui.guideCtaSub">robots.txt AI 봇 허용 기준 · JSON-LD 3종(@graph) 붙여넣기 방법</span></div>
   </section>
 
   <section class="panel" id="input-panel">
@@ -433,6 +448,25 @@
       <button type="button" class="tab on" data-mode="url" role="tab" data-i18n="ui.modeUrl">주소로 진단</button>
       <button type="button" class="tab" data-mode="html" role="tab" data-i18n="ui.modeHtml">HTML 붙여넣기</button>
       <button type="button" class="tab" data-mode="file" role="tab" data-i18n="ui.modeFile">파일 올리기</button>
+    </div>
+
+    <div class="presets" id="preset-row" aria-label="Sample presets">
+      <div class="presets-head">
+        <span class="presets-label" data-i18n="ui.presetLabel">바로 체험 — 예시 3종으로 10초 안에 결과 보기</span>
+        <span class="presets-note" data-i18n="ui.presetNote">클릭하면 예시 HTML이 채워지고 즉시 채점·코드 생성까지 실행됩니다. 외부 네트워크 요청 없음.</span>
+      </div>
+      <button type="button" class="preset" id="preset-cafe-btn" data-preset="cafe">
+        <span class="pt" data-i18n="ui.presetCafe">로컬 카페·매장 예시</span>
+        <span class="pd" data-i18n="ui.presetCafeSub">구조화 데이터·영업시간 누락</span>
+      </button>
+      <button type="button" class="preset" id="preset-beauty-btn" data-preset="beauty">
+        <span class="pt" data-i18n="ui.presetBeauty">인디 뷰티 브랜드 예시</span>
+        <span class="pd" data-i18n="ui.presetBeautySub">제품·FAQ 스키마 누락</span>
+      </button>
+      <button type="button" class="preset" id="preset-saas-btn" data-preset="saas">
+        <span class="pt" data-i18n="ui.presetSaas">모범 B2B SaaS 예시</span>
+        <span class="pd" data-i18n="ui.presetSaasSub">JSON-LD·메타·FAQ 완비 · 고득점</span>
+      </button>
     </div>
 
     <div class="pane" data-pane="url">
@@ -541,6 +575,7 @@
   <footer class="foot">
     <b>온결랩 Ongyeol Lab</b> · <span data-i18n="ui.footerNote">무료 · 가입 없음 · 입력한 HTML은 이 브라우저 안에서만 처리됩니다.</span><br>
     <span data-i18n="ui.contactLabel">물어보실 것</span>: <a href="mailto:ongyeollab.official@gmail.com">ongyeollab.official@gmail.com</a> ·
+    <a href="guide.html" data-i18n="ui.guideFooter">무료 실전 가이드</a> ·
     <a href="privacy.html" data-i18n="ui.privacyLink">개인정보처리방침</a>
   </footer>
 </main>
