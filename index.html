@@ -366,11 +366,26 @@
   .gform textarea{font-family:'JetBrains Mono',monospace}
   .faqrow{display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;align-items:start;margin-bottom:6px}
   .faqrow button{border:1px solid var(--rule);background:#fff;border-radius:4px;cursor:pointer;color:var(--ink-3);font-size:14px;line-height:1;padding:6px 0}
+  .fixkit{display:grid;gap:12px}
+  .fk{border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:5px;background:var(--card);padding:12px 13px;min-width:0}
+  .fk[data-status="todo"]{border-left-color:var(--sand)}
+  .fk[data-status="pass"]{border-left-color:var(--ink-3)}
+  .fk-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .fk-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;background:var(--red-soft);color:var(--red)}
+  .fk-badge[data-status="todo"]{background:var(--sand-soft);color:#7C5F22}
+  .fk-badge[data-status="pass"]{background:#F0EEE8;color:var(--ink-3)}
+  .fk-title{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35}
+  .fk-issue{margin:0 0 5px;font-size:12px;color:var(--ink);line-height:1.55;background:#FBF7EC;border-radius:3px;padding:6px 8px}
+  .fk[data-status="pass"] .fk-issue{background:#F7F5EF;color:var(--ink-2)}
+  .fk-why{margin:0 0 8px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .fk-code{margin-bottom:0}
   .code{border:1px solid var(--rule);border-radius:4px;background:#FCFBF7;margin-bottom:10px;overflow:hidden}
   .code .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;background:#F4F1E9;border-bottom:1px solid var(--rule)}
   .code .hd .lbl{font-size:11px;font-weight:700;color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis}
   .code .hd .where{font-size:10px;color:var(--ink-3);font-weight:500}
   .code pre{margin:0;padding:10px 11px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,'D2Coding',monospace;font-size:11px;line-height:1.55;color:#242a2e;white-space:pre;tab-size:2}
+  .copystate{font-size:10.5px;font-weight:700;color:var(--green);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .copystate.show{opacity:1}
   .copy{appearance:none;border:1px solid var(--rule);background:#fff;border-radius:3px;padding:3px 9px;font:inherit;font-size:10.5px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
   .copy:hover{border-color:var(--green);color:var(--green)}
   .copy.done{background:var(--green);border-color:var(--green);color:#fff}
@@ -416,7 +431,7 @@
     .result{border-top:1px solid #000;margin-top:0;padding-top:8px}
     h3.sec{margin-top:16px;break-after:avoid}
     .fixes{grid-template-columns:repeat(3,1fr)}
-    .fix,table.chk tr,.code,.disclaim{break-inside:avoid}
+    .fix,table.chk tr,.code,.disclaim,.fk{break-inside:avoid}
     .gform{display:none !important}
     .code pre{white-space:pre-wrap;word-break:break-word;font-size:8pt}
     .gtabs{display:none}
@@ -544,7 +559,7 @@
     <ol>
       <li data-i18n="ui.how1">사이트 주소를 넣거나, 브라우저에서 페이지 소스를 열어(⌘U / Ctrl+U) HTML을 붙여넣습니다. robots.txt·llms.txt·sitemap.xml은 '고급'에 함께 넣으면 정확해집니다.</li>
       <li data-i18n="ui.how2">점수·등급과 결손 항목을 봅니다. 개선안은 '기대 점수 상승분' 순으로 정렬되고, 1주 이내·1~2주·1개월로 나뉩니다.</li>
-      <li data-i18n="ui.how3">'바로 붙일 코드'에서 JSON-LD·llms.txt·robots.txt를 복사해 사이트에 붙입니다. 2주 뒤 같은 방식으로 다시 재면 변화가 숫자로 남습니다.</li>
+      <li data-i18n="ui.how3">'맞춤 수정 코드'에서 이 사이트용으로 만든 JSON-LD·llms.txt·robots.txt를 복사해 사이트에 붙입니다. 2주 뒤 같은 방식으로 다시 재면 변화가 숫자로 남습니다.</li>
     </ol>
   </section>
 

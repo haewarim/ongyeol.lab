@@ -170,6 +170,61 @@
       '<div class="fixes">' + items + '</div>';
   }
 
+  /* ------------------------------------------------------ tailored fix kit */
+
+  function fixKitItems(res) {
+    var geo = G.GeoAudit;
+    if (!geo || typeof geo.buildFixKit !== "function") return [];
+    try { return geo.buildFixKit(res) || []; } catch (e) { return []; }
+  }
+
+  function fixKitIssue(it) {
+    if (it.key === "robots") {
+      if (it.reason === "blocked") return t("fixKit.robotsIssueBlocked", { bots: (it.blocked || []).join(", ") });
+      if (it.reason === "content") return t("fixKit.robotsIssueContent", { paths: (it.contentBlocked || []).join(", ") });
+      if (it.reason === "missing") return t("fixKit.robotsIssueMissing");
+      if (it.reason === "unknown") return t("fixKit.robotsIssueUnknown");
+      return t("fixKit.robotsIssueOk");
+    }
+    if (it.key === "llms") {
+      if (it.reason === "missing") return t("fixKit.llmsIssueMissing");
+      if (it.reason === "unknown") return t("fixKit.llmsIssueUnknown");
+      if (it.status === "need") return t("fixKit.llmsIssuePartial", { state: llmsLabel(it.state) });
+      return t("fixKit.llmsIssueOk");
+    }
+    if (it.key === "jsonld") {
+      var out = [];
+      if (it.invalid > 0) out.push(t("fixKit.jsonldIssueInvalid", { n: it.invalid }));
+      if (it.reason === "missing") out.push(t("fixKit.jsonldIssueMissing"));
+      else if (it.reason === "partial") out.push(t("fixKit.jsonldIssuePartial", { missing: (it.missing || []).join(", ") }));
+      else if (it.reason === "context") out.push(t("fixKit.jsonldIssueContext"));
+      if (it.faqSource === "page") out.push(t("fixKit.jsonldIssueFaqPage"));
+      if (it.faqSource === "starter") out.push(t("fixKit.jsonldIssueFaqStarter"));
+      if (!out.length) out.push(t("fixKit.jsonldIssueOk"));
+      return out.join(" ");
+    }
+    return "";
+  }
+
+  function fixKitBlock(res) {
+    var items = fixKitItems(res);
+    if (!items.length) return "";
+    var cards = items.map(function (it) {
+      var issue = fixKitIssue(it);
+      return '<div class="fk" data-fix="' + esc(it.key) + '" data-status="' + esc(it.status) + '">' +
+        '<div class="fk-hd"><span class="fk-badge" data-status="' + esc(it.status) + '">' +
+          esc(t("fixKit.badge_" + it.status)) + '</span>' +
+          '<span class="fk-title">' + esc(t("fixKit." + it.key + "Title")) + '</span></div>' +
+        (issue ? '<p class="fk-issue">' + esc(issue) + '</p>' : '') +
+        '<p class="fk-why">' + esc(t("fixKit." + it.key + "Why")) + '</p>' +
+        codeBox(t("fixKit." + it.key + "File"), t("fixKit." + it.key + "Where"), it.code, "fk-code") +
+        '</div>';
+    }).join("");
+    return '<h3 class="sec"><span class="n">02</span>' + esc(t("fixKit.title")) + '</h3>' +
+      '<p class="lead">' + esc(t("fixKit.sub")) + '</p>' +
+      '<div class="fixkit">' + cards + '</div>';
+  }
+
   function checklistBlock(res) {
     var d = dict();
     var byCat = {};
@@ -189,7 +244,7 @@
         '</tr>';
       });
     });
-    return '<h3 class="sec"><span class="n">02</span>' + esc(t("ui.checklist")) + '</h3>' +
+    return '<h3 class="sec"><span class="n">03</span>' + esc(t("ui.checklist")) + '</h3>' +
       '<table class="chk"><thead><tr><th></th><th></th><th style="text-align:right">' +
       esc(state.lang === "en" ? "pts" : "점") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
@@ -209,7 +264,7 @@
       [t("ui.fSitemap"), f.sitemapState === "unknown" ? t("ui.unknownShort") : sitemapLabel(f.sitemapState)],
       [t("ui.fAnalytics"), (f.analytics || []).join(", ") || t("ui.none")],
     ];
-    return '<h3 class="sec"><span class="n">03</span>' + esc(t("ui.factTitle")) + '</h3>' +
+    return '<h3 class="sec"><span class="n">04</span>' + esc(t("ui.factTitle")) + '</h3>' +
       '<div class="facts">' + items.map(function (it) {
         return '<div class="fact"><div class="k">' + esc(it[0]) + '</div><div class="v">' +
           esc(it[1] || t("ui.none")) + '</div></div>';
@@ -273,6 +328,7 @@
   function codeBox(title, where, text, extraClass) {
     return '<div class="code ' + (extraClass || "") + '"><div class="hd">' +
       '<span class="lbl">' + esc(title) + (where ? ' <span class="where">· ' + esc(where) + '</span>' : '') + '</span>' +
+      '<span class="copystate" role="status" aria-live="polite"></span>' +
       '<button type="button" class="copy" data-copy="1">' + esc(t("ui.copy")) + '</button></div>' +
       '<pre>' + esc(text) + '</pre></div>';
   }
@@ -315,7 +371,7 @@
   }
 
   function generatorsBlock(res) {
-    if (!res) return '<h3 class="sec"><span class="n">04</span>' + esc(t("ui.generators")) +
+    if (!res) return '<h3 class="sec"><span class="n">05</span>' + esc(t("ui.generators")) +
       '</h3><p class="lead">' + esc(t("ui.genEmpty")) + '</p>';
     var src = genSources(res);
     var tabs = [
@@ -336,7 +392,7 @@
       '<div class="gbody" data-gbody="meta" hidden>' + codeBox("<head> 블록", "", src.meta) +
         '<p class="note">' + esc(t("gen.metaNote")) + '</p></div>';
 
-    return '<h3 class="sec"><span class="n">04</span>' + esc(t("ui.generators")) + '</h3>' +
+    return '<h3 class="sec"><span class="n">05</span>' + esc(t("ui.generators")) + '</h3>' +
       '<p class="lead">' + esc(t("ui.generatorsSub", { name: "" })) + '</p>' +
       generatorForm(res) +
       '<div class="gtabs">' + tabBtns + '</div>' + body;
@@ -365,7 +421,7 @@
       '</div>';
 
     el.innerHTML = head + scoreBlock(res) + summary +
-      fixesBlock(res) + checklistBlock(res) + factsBlock(res) + generatorsBlock(res) +
+      fixesBlock(res) + fixKitBlock(res) + checklistBlock(res) + factsBlock(res) + generatorsBlock(res) +
       disclaim + next + actions;
     show(el, true);
     wireResult();
@@ -450,10 +506,25 @@
   function copyText(text, btn) {
     function done() {
       if (!btn) return;
-      var old = btn.textContent;
+      if (!btn.__label) btn.__label = btn.textContent || t("ui.copy");
       btn.textContent = t("ui.copied");
       btn.classList.add("done");
-      setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1400);
+      var box = btn.closest ? btn.closest(".code") : null;
+      var stateEl = box && box.querySelector ? box.querySelector(".copystate") : null;
+      if (stateEl) {
+        stateEl.textContent = t("fixKit.copiedNote");
+        if (stateEl.classList) stateEl.classList.add("show");
+      }
+      if (btn.__timer && typeof clearTimeout === "function") clearTimeout(btn.__timer);
+      var reset = function () {
+        btn.textContent = btn.__label;
+        btn.classList.remove("done");
+        if (stateEl) {
+          stateEl.textContent = "";
+          if (stateEl.classList) stateEl.classList.remove("show");
+        }
+      };
+      if (typeof setTimeout === "function") btn.__timer = setTimeout(reset, 1800);
     }
     try {
       if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
@@ -585,6 +656,13 @@
           '<td class="w">' + (c.status === "unknown" ? "–" : "+" + c.earned) + '</td></tr>';
       });
     });
+    var kit = fixKitItems(res);
+    var kitHtml = kit.length ? ('<h2>' + esc(t("fixKit.title")) + '</h2>' + kit.map(function (it) {
+      return '<div class="fk"><div class="fk-hd"><span class="fk-badge">' + esc(t("fixKit.badge_" + it.status)) +
+        '</span> <b>' + esc(t("fixKit." + it.key + "Title")) + '</b></div>' +
+        '<p>' + esc(fixKitIssue(it)) + '</p><p class="meta">' + esc(t("fixKit." + it.key + "Why")) + '</p>' +
+        '<pre>' + esc(it.code) + '</pre></div>';
+    }).join("")) : "";
     var code = [
       '<h2>' + esc(t("ui.generators")) + '</h2>',
       src.jsonld.map(function (b) { return '<h3>' + esc(b.title) + '</h3><pre>' + esc(b.text) + '</pre>'; }).join(""),
@@ -598,6 +676,9 @@
       'body{font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;color:#191D20;background:#fff;max-width:820px;margin:0 auto;padding:28px 22px;line-height:1.6;font-size:13px}' +
       'h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:15px;margin:26px 0 8px;border-bottom:1px solid #E2DED4;padding-bottom:4px}' +
       'h3{font-size:12.5px;margin:14px 0 4px;color:#1D5C4A}' +
+      '.fk{border:1px solid #E2DED4;border-left:3px solid #1D5C4A;border-radius:4px;padding:9px 11px;margin-bottom:8px;break-inside:avoid}' +
+      '.fk .fk-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}.fk-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;background:#E8F0EC;color:#1D5C4A}' +
+      '.fk p{margin:3px 0;font-size:11.5px}' +
       '.meta{color:#5D6469;font-size:11.5px;margin-bottom:14px}' +
       '.big{font-family:ui-monospace,monospace;font-size:44px;font-weight:700;letter-spacing:-.04em}.of{font-size:12px;color:#868C90}' +
       '.grade{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;background:#E8F0EC;color:#1D5C4A;margin-left:8px;vertical-align:10px}' +
@@ -623,6 +704,7 @@
         return '<div class="fix"><b>' + (i + 1) + '. ' + esc(checkText(f.id, 0)) + '</b> <span class="meta">(+' +
           f.impact + ' · ' + esc(effortLabel(f.effort)) + ')</span><br>' + esc(checkText(f.id, 2)) + '</div>';
       }).join("") +
+      kitHtml +
       '<h2>' + esc(t("ui.checklist")) + '</h2><table>' + rows + '</table>' +
       code +
       '<div class="disclaim"><b>' + esc(t("ui.disclaimerTitle")) + '</b><br>' + esc(t("ui.disclaimer")) + '</div>' +
@@ -1233,6 +1315,10 @@
       scoreBlock: scoreBlock,
       checklistBlock: checklistBlock,
       fixesBlock: fixesBlock,
+      fixKitBlock: fixKitBlock,
+      fixKitIssue: fixKitIssue,
+      fixKitItems: fixKitItems,
+      copyText: copyText,
       generatorsBlock: generatorsBlock,
       sampleHtml: sampleHtml,
       samplePresetHtml: samplePresetHtml,

@@ -132,6 +132,43 @@
     return { total: total, withAlt: withAlt };
   }
 
+  /** <a href> 와 앵커 텍스트 — llms.txt 핵심 페이지 초안에 쓸 내부 링크 후보. */
+  function readAnchors(html) {
+    var out = [];
+    var re = /<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi;
+    var m;
+    while ((m = re.exec(String(html || ""))) !== null) {
+      var href = attr("<a " + m[1] + ">", "href");
+      if (href) out.push({ href: norm(decodeEntities(href)), text: norm(stripTags(m[2])) });
+      if (out.length > 400) break;
+    }
+    return out;
+  }
+
+  /** 질문형 소제목(h2~h4가 ?로 끝남)과 그 뒤 첫 <p>를 FAQ 초안 후보로 뽑는다. */
+  function extractFaqPairs(html) {
+    var src = String(html || "");
+    var heads = [];
+    var re = /<(h[2-4])\b[^>]*>([\s\S]*?)<\/\1\s*>/gi;
+    var m;
+    while ((m = re.exec(src)) !== null) {
+      heads.push({ text: norm(stripTags(m[2])), start: re.lastIndex, at: m.index });
+      if (heads.length > 200) break;
+    }
+    var out = [];
+    for (var i = 0; i < heads.length && out.length < 5; i++) {
+      var q = heads[i].text;
+      if (!q || !/[?？]\s*$/.test(q)) continue;
+      if (q.length < 5 || q.length > 160) continue;
+      var segEnd = i + 1 < heads.length ? heads[i + 1].at : src.length;
+      var seg = src.slice(heads[i].start, segEnd);
+      var pm = /<p\b[^>]*>([\s\S]*?)<\/p\s*>/i.exec(seg);
+      var a = pm ? norm(stripTags(pm[1])) : "";
+      if (a.length >= 10) out.push({ q: q, a: a.slice(0, 400) });
+    }
+    return out;
+  }
+
   /* ------------------------------------------------------------- JSON-LD */
 
   function extractJsonLd(html) {
@@ -664,6 +701,8 @@
         details: (html.match(/<details\b/gi) || []).length >= 2,
       },
       faqSignal: { text: faqText, questionHeadings: questionHeadings },
+      faqPairs: extractFaqPairs(html),
+      anchors: readAnchors(html),
       dates: dates,
       siteName: norm(metas.byProp["og:site_name"] || metas.byName["application-name"] || ""),
       schemaFacts: schemaFacts(jsonldRaw),
@@ -820,6 +859,8 @@
         analytics: facts.signals.analytics,
         siteName: facts.siteName,
         schemaFacts: facts.schemaFacts,
+        faqPairs: (facts.faqPairs || []).slice(0, 5),
+        keyLinks: buildKeyLinks(facts.anchors || [], input.url || facts.canonical || "", facts.title),
         robotsBlocked: facts.robots.blocked || [],
         llmsState: facts.llms.state,
         sitemapState: facts.sitemap.state,
@@ -1075,6 +1116,218 @@
     return lines.join("\n");
   }
 
+  /* ---------------------------------------------------- tailored fix kit */
+
+  function originOf(url) {
+    var m = /^(https?:\/\/[^\/?#]+)/i.exec(norm(url) || "");
+    return m ? m[1] : "";
+  }
+
+  function hostOf(url) {
+    return originOf(url).replace(/^https?:\/\//i, "");
+  }
+
+  function guessName(title, siteName) {
+    var n = norm(siteName || "");
+    if (n) return n.slice(0, 60);
+    var t = norm(title || "");
+    if (!t) return "";
+    var first = (t.split(/\s[-–—|·:]\s/)[0] || "").trim() || t;
+    return first.slice(0, 60);
+  }
+
+  function hasFinalConsonant(word) {
+    var s = norm(word || "");
+    if (!s) return false;
+    var code = s.charCodeAt(s.length - 1);
+    if (code < 0xac00 || code > 0xd7a3) return false;
+    return (code - 0xac00) % 28 !== 0;
+  }
+
+  function withTopic(s) {
+    s = norm(s || "");
+    if (!s) return s;
+    var code = s.charCodeAt(s.length - 1);
+    if (code < 0xac00 || code > 0xd7a3) return s + "는";
+    return s + (hasFinalConsonant(s) ? "은" : "는");
+  }
+
+  /** 같은 사이트 안의 링크를 절대 주소로 정리해 llms.txt 핵심 페이지에 쓸 후보로 돌려준다. */
+  function buildKeyLinks(anchors, url, title, sitemapOk) {
+    var base = norm(url);
+    var origin = originOf(base);
+    var out = [], seen = {};
+    function add(label, href) {
+      if (!href || out.length >= 5) return;
+      var clean = href.replace(/#.*$/, "");
+      if (!clean || seen[clean]) return;
+      seen[clean] = 1;
+      out.push({ label: norm(label) || "페이지", path: clean, desc: "" });
+    }
+    if (origin) {
+      var cleanBase = base.replace(/#.*$/, "");
+      var relPath = cleanBase.replace(/^https?:\/\/[^\/]+/i, "");
+      add(!relPath || relPath === "/" ? "홈" : (title || "이 페이지"), cleanBase);
+      (anchors || []).forEach(function (a) {
+        if (out.length >= 5) return;
+        var href = norm(a.href || "");
+        if (!href) return;
+        if (/^(#|mailto:|tel:|javascript:|data:)/i.test(href)) return;
+        if (/^(https?:)?\/\//i.test(href)) {
+          if (href.indexOf("//") === 0) href = "https:" + href;
+          if (originOf(href).toLowerCase() !== origin.toLowerCase()) return;
+        } else if (href.charAt(0) === "/") {
+          href = origin + href;
+        } else {
+          var dir = cleanBase.replace(/[?#].*$/, "").replace(/\/[^\/]*$/, "/");
+          href = dir + href.replace(/^\.\//, "");
+        }
+        if (/\.(jpe?g|png|gif|svg|webp|css|js|ico|zip|mp4|mp3|woff2?)(\?|$)/i.test(href)) return;
+        add(a.text, href);
+      });
+    }
+    if (sitemapOk && out.length === 1 && origin && !seen[origin + "/sitemap.xml"]) {
+      out.push({ label: "사이트맵", path: origin + "/sitemap.xml", desc: "" });
+    }
+    if (!out.length) out.push({ label: "홈", path: "/", desc: "" });
+    return out;
+  }
+
+  function inferTypeFromTypes(types) {
+    var joined = (types || []).join(" ");
+    if (/Restaurant|CafeOrCoffeeShop/.test(joined)) return /Cafe/.test(joined) ? "cafe" : "restaurant";
+    if (/LodgingBusiness|Hotel|Resort|VacationRental|BedAndBreakfast/.test(joined)) return "lodging";
+    if (/OnlineStore/.test(joined)) return "online";
+    if (/Store\b|Store,/.test(joined)) return "store";
+    if (/LocalBusiness|ProfessionalService|HealthAndBeautyBusiness/.test(joined)) return "local";
+    if (/Person/.test(joined)) return "person";
+    return "brand";
+  }
+
+  /**
+   * 진단 결과에 맞춘 1클릭 수정 코드 3종(robots.txt · llms.txt · JSON-LD).
+   * 외부 호출 없음 — 방금 읽은 주소·제목·설명·스키마 사실과 결손 항목만으로 만든다.
+   * status: need(지금 결손을 고침) · todo(확인 후 적용) · pass(이미 통과 — 참고 템플릿)
+   */
+  function buildFixKit(res) {
+    res = res || {};
+    var facts = res.facts || {};
+    var checks = {};
+    (res.checks || []).forEach(function (c) { if (c && c.id) checks[c.id] = c; });
+    function st(id) { return checks[id] ? checks[id].status : "unknown"; }
+    function ev(id) { return (checks[id] && checks[id].evidence) || {}; }
+
+    var url = norm(res.url || facts.canonical || "");
+    var origin = originOf(url);
+    var host = hostOf(url);
+    var title = norm(facts.title || "");
+    var desc = norm(facts.description || "");
+    var sf = facts.schemaFacts || {};
+    var name = guessName(title, facts.siteName) || norm(sf.name) || host || "브랜드명";
+    var lang = norm(facts.lang || "").slice(0, 2) || "ko";
+    var items = [];
+
+    /* 1) robots.txt — AI 크롤러 허용 블록 */
+    var blocked = (ev("robots_ai_allowed").blocked || []).slice(0, 8);
+    var contentBlocked = (ev("robots_ai_allowed").contentBlocked || []).slice(0, 5);
+    var robotsStatus = "pass", robotsReason = "ok";
+    if (st("robots_ai_allowed") === "fail" || st("robots_ai_allowed") === "partial") {
+      robotsStatus = "need";
+      robotsReason = blocked.length ? "blocked" : "content";
+    } else if (st("robots_exists") === "fail") {
+      robotsStatus = "todo"; robotsReason = "missing";
+    } else if (st("robots_ai_allowed") === "unknown") {
+      robotsStatus = "todo"; robotsReason = "unknown";
+    }
+    items.push({
+      key: "robots", status: robotsStatus, reason: robotsReason,
+      blocked: blocked, contentBlocked: contentBlocked,
+      where: "/robots.txt", filename: "robots.txt",
+      code: buildRobotsTxt({ name: name, url: url, llmsPath: "/llms.txt" }),
+    });
+
+    /* 2) llms.txt — 감사한 사이트의 도메인·이름·설명·핵심 URL 로 채운 초안 */
+    var llmsState = facts.llmsState || ev("llms_txt").state || "unknown";
+    var llmsStatus = "pass", llmsReason = "ok";
+    if (st("llms_txt") === "fail") {
+      llmsStatus = "need"; llmsReason = llmsState === "missing" ? "missing" : llmsState;
+    } else if (st("llms_txt") === "partial") {
+      llmsStatus = "need"; llmsReason = llmsState || "partial";
+    } else if (st("llms_txt") === "unknown") {
+      llmsStatus = "todo"; llmsReason = "unknown";
+    }
+    var pages = (facts.keyLinks && facts.keyLinks.length)
+      ? facts.keyLinks.map(function (l) { return { label: l.label, path: l.path, desc: l.desc || "" }; })
+      : buildKeyLinks([], url, title, facts.sitemapState === "ok");
+    if (pages.length < 2 && facts.sitemapState === "ok" && origin) {
+      pages.push({ label: "사이트맵", path: origin + "/sitemap.xml", desc: "" });
+    }
+    var hours = Array.isArray(sf.hours) ? sf.hours.join("\n") : norm(sf.hours || "");
+    var address = [sf.street, sf.locality, sf.region, sf.postal].filter(Boolean).join(" ");
+    var llmsCode = buildLlmsTxt({
+      name: name, url: url, description: desc || title,
+      address: address, phone: sf.telephone || "", hours: hours,
+      priceRange: sf.priceRange || "", pages: pages,
+      updated: String(res.analyzedAt || res.fetchedAt || "").slice(0, 10) || undefined,
+    });
+    items.push({
+      key: "llms", status: llmsStatus, reason: llmsReason, state: llmsState,
+      pageCount: pages.length, where: "/llms.txt", filename: "llms.txt", code: llmsCode,
+    });
+
+    /* 3) JSON-LD — Organization · WebSite · FAQPage 스타터 */
+    var count = typeof facts.jsonldCount === "number" ? facts.jsonldCount : 0;
+    var jtypes = facts.jsonldTypes || [];
+    var invalid = ev("jsonld_valid").invalid || 0;
+    var hasCore = jtypes.some(function (t) { return CORE_ENTITY[t] === 1 || CORE_ENTITY[t] === 0.6; });
+    var hasWebsite = jtypes.indexOf("WebSite") >= 0 || jtypes.indexOf("WebPage") >= 0;
+    var hasFaq = jtypes.indexOf("FAQPage") >= 0;
+    var missing = [];
+    if (!hasCore) missing.push("Organization");
+    if (!hasWebsite) missing.push("WebSite");
+    if (!hasFaq) missing.push("FAQPage");
+    var jStatus = "pass", jReason = "ok";
+    if (count === 0) { jStatus = "need"; jReason = "missing"; }
+    else if (invalid > 0) { jStatus = "need"; jReason = "invalid"; }
+    else if (st("jsonld_context") === "fail") { jStatus = "need"; jReason = "context"; }
+    else if (missing.length) { jStatus = "need"; jReason = "partial"; }
+
+    var faqPairs = [], faqSource = "none";
+    if (!hasFaq) {
+      var pagePairs = (facts.faqPairs || []).filter(function (x) { return norm(x.q) && norm(x.a); }).slice(0, 4);
+      if (pagePairs.length) {
+        faqPairs = pagePairs; faqSource = "page";
+      } else if (desc || title) {
+        var qname = name.length > 40 ? host : name;
+        if (qname && qname === host) {
+          faqPairs = [{ q: qname + " — 어떤 곳인가요?", a: desc || title }];
+        } else if (qname) {
+          faqPairs = [{ q: withTopic(qname) + " 어떤 곳인가요?", a: desc || title }];
+        }
+        if (faqPairs.length) faqSource = "starter";
+      }
+    }
+    var jsonBlocks = buildJsonLd({
+      name: name, url: url, type: inferTypeFromTypes(jtypes), description: desc,
+      phone: sf.telephone || "", email: sf.email || "",
+      street: sf.street || "", locality: sf.locality || "", region: sf.region || "", postal: sf.postal || "",
+      hours: hours, image: facts.ogImage || "", priceRange: sf.priceRange || "",
+      sameAs: (sf.sameAs || []).join("\n"), faq: faqPairs, lang: lang, pageTitle: title,
+    });
+    items.push({
+      key: "jsonld", status: jStatus, reason: jReason, missing: missing, invalid: invalid,
+      faqSource: faqSource, faqCount: faqPairs.length,
+      where: "모든 페이지의 <head> 안", filename: "head-jsonld.html",
+      code: jsonBlocks.map(function (b) { return b.text; }).join("\n\n"),
+    });
+
+    var rank = { need: 0, todo: 1, pass: 2 };
+    items.forEach(function (it, i) { it._i = i; });
+    items.sort(function (a, b) { return (rank[a.status] - rank[b.status]) || (a._i - b._i); });
+    items.forEach(function (it) { delete it._i; });
+    return items;
+  }
+
   return {
     VERSION: VERSION,
     analyze: analyze,
@@ -1083,6 +1336,7 @@
     buildLlmsTxt: buildLlmsTxt,
     buildRobotsTxt: buildRobotsTxt,
     buildMetaSnippet: buildMetaSnippet,
+    buildFixKit: buildFixKit,
     _internals: {
       parseRobots: parseRobots, robotsVerdict: robotsVerdict, llmsVerdict: llmsVerdict,
       sitemapVerdict: sitemapVerdict, extractJsonLd: extractJsonLd, visibleText: visibleText,
