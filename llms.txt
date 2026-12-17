@@ -10,7 +10,8 @@
 ## 무엇을 재나
 
 - AI 크롤 접근: robots.txt의 AI 봇(GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등) 허용 여부, llms.txt, sitemap.xml
-- 구조화 데이터: JSON-LD 문법과 Organization·LocalBusiness·Product·FAQPage·Article·Breadcrumb 같은 핵심 엔티티
+- 구조화 데이터: JSON-LD 문법과 Organization·LocalBusiness·Product·FAQPage·Article·Breadcrumb 같은 핵심 엔티티, 발견된 @type 목록, 업종별 핵심 속성
+  (LocalBusiness address·openingHours·telephone, Product·Offer price·availability, Article·BlogPosting author·datePublished)
 - 메타·공유 카드: title·description 길이, canonical, lang, viewport, og:image, twitter:card
 - 인용 친화 구조: H1 하나, H2 구조, 질문형 소제목, FAQ, 목록·표, 본문 분량, 갱신일
 - 신뢰·측정: 검색엔진 소유확인, 분석 도구, tel:/mailto:와 스키마 연락처
@@ -29,15 +30,17 @@
 - 비용: 무료. 계정·가입·결제 없음
 - 언어: 한국어, 영어
 - 결과물: 화면 점수, 항목별 근거, 우선 개선 3가지, 붙일 코드, 인쇄/PDF·HTML·JSON 리포트,
-  점수·항목별 점수·고칠 3가지를 한 번에 복사하는 공유용 진단 요약(Markdown·일반 텍스트)
+  @type별 핵심 속성 상세, 점수·항목별 점수·고칠 3가지를 한 번에 복사하는 공유용 진단 요약(Markdown·일반 텍스트)
 - 진단 방식: 주소를 넣으면 서버가 그 공개 페이지만 1회 읽어 진단합니다. HTML 붙여넣기·파일 올리기도
   같은 채점 엔진으로 동작하며 결과는 같습니다.
-- 실전 가이드: AI 검색 인용 체크리스트 7가지, GEO와 SEO의 차이, robots.txt AI 봇 기준, JSON-LD 3종(@graph) 붙여넣기 방법
+- 실전 가이드: AI 검색 인용 체크리스트 7가지, GEO와 SEO의 차이, robots.txt AI 봇 기준, JSON-LD 3종(@graph) 붙여넣기 방법,
+  업종별 10분 GEO 적용 체크리스트 3종(로컬 카페·숙소·매장 / 뷰티·리빙 이커머스 / B2B SaaS·전문서비스)
 
 ## 링크
 
 - [진단 도구 열기](https://ongyeol-audit.onrender.com/)
 - [AI 검색 인용 가이드](https://ongyeol-audit.onrender.com/guide.html)
+- [업종별 10분 체크리스트](https://ongyeol-audit.onrender.com/guide.html#industries)
 - [개인정보처리방침](https://ongyeol-audit.onrender.com/privacy.html)
 - [자주 묻는 질문](https://ongyeol-audit.onrender.com/#faq-h)
 - [이 도구가 재는 것](https://ongyeol-audit.onrender.com/#measure-h)

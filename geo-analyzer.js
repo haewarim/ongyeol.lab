@@ -337,6 +337,149 @@
   ];
   var CONTACT_FACTS = ["PostalAddress", "telephone", "email", "sameAs", "openingHours", "openingHoursSpecification", "address"];
 
+  /* ------------------------------------------- JSON-LD 타입별 핵심 속성 */
+  // 실제 JSON-LD에 '적힌' 속성 이름만 판정한다(값의 정확성·화면과의 일치는 사람이 확인).
+  // required = schema.org·검색엔진 문서에서 그 타입과 함께 쓰는 핵심 속성.
+  var SCHEMA_GROUPS = [
+    {
+      id: "local",
+      types: ["LocalBusiness", "Restaurant", "CafeOrCoffeeShop", "FoodEstablishment", "Store", "OnlineStore",
+        "LodgingBusiness", "Hotel", "Resort", "BedAndBreakfast", "VacationRental",
+        "HealthAndBeautyBusiness", "ProfessionalService", "MedicalBusiness", "Dentist", "Pharmacy",
+        "AutoDealer", "HomeAndConstructionBusiness", "SportsActivityLocation", "TravelAgency"],
+      required: ["address", "telephone", "openingHours"],
+      alts: { openingHours: ["openingHours", "openingHoursSpecification"] },
+      optional: ["priceRange", "geo", "sameAs", "image", "url", "email"],
+    },
+    {
+      id: "product", types: ["Product"],
+      required: ["name", "offers"],
+      optional: ["image", "description", "brand", "sku", "aggregateRating", "review"],
+    },
+    {
+      id: "offer", types: ["Offer", "AggregateOffer"],
+      required: ["price", "availability"],
+      alts: { price: ["price", "priceSpecification"] },
+      optional: ["priceCurrency", "url", "validFrom", "priceValidUntil"],
+    },
+    {
+      id: "article", types: ["Article", "BlogPosting", "NewsArticle", "TechArticle"],
+      required: ["headline", "author", "datePublished"],
+      alts: { headline: ["headline", "name"] },
+      optional: ["dateModified", "image", "publisher", "mainEntityOfPage"],
+    },
+    {
+      id: "service", types: ["Service"],
+      required: ["name", "provider"],
+      optional: ["serviceType", "areaServed", "offers", "description"],
+    },
+    {
+      id: "organization", types: ["Organization", "Corporation", "NGO", "NewsMediaOrganization", "GovernmentOrganization"],
+      required: ["name", "url"],
+      optional: ["logo", "sameAs", "email", "telephone", "address", "description"],
+    },
+    {
+      id: "faq", types: ["FAQPage", "QAPage"],
+      required: ["mainEntity"],
+      optional: ["url", "isPartOf", "inLanguage"],
+    },
+    {
+      id: "howto", types: ["HowTo"],
+      required: ["name", "step"],
+      optional: ["totalTime", "tool", "image"],
+    },
+    {
+      id: "website", types: ["WebSite", "WebPage"],
+      required: ["url", "name"],
+      optional: ["inLanguage", "publisher", "isPartOf", "dateModified", "datePublished"],
+    },
+    {
+      id: "software", types: ["SoftwareApplication", "MobileApplication", "WebApplication"],
+      required: ["name", "applicationCategory"],
+      optional: ["offers", "operatingSystem", "featureList", "aggregateRating"],
+    },
+  ];
+
+  /** JSON-LD 트리에서 @type이 있는 노드를 모두 모은다(중첩 @graph 포함). */
+  function collectSchemaNodes(parsed) {
+    var nodes = [];
+    function walk(node, depth) {
+      if (!node || depth > 8) return;
+      if (Array.isArray(node)) { node.forEach(function (x) { walk(x, depth + 1); }); return; }
+      if (typeof node !== "object") return;
+      var raw = node["@type"], types = [];
+      if (typeof raw === "string") types = [raw];
+      else if (Array.isArray(raw)) types = raw.filter(function (x) { return typeof x === "string"; });
+      if (types.length) nodes.push({ types: types, node: node });
+      Object.keys(node).forEach(function (k) {
+        if (k === "@type" || k === "@context") return;
+        walk(node[k], depth + 1);
+      });
+    }
+    (parsed || []).forEach(function (p) { walk(p, 0); });
+    return nodes;
+  }
+
+  /** 속성이 '있다' = 키가 있고 값이 비어 있지 않다(빈 문자열·빈 배열·빈 객체는 없는 것으로 본다). */
+  function hasSchemaProp(node, key) {
+    if (!node || !Object.prototype.hasOwnProperty.call(node, key)) return false;
+    var v = node[key];
+    if (v === undefined || v === null) return false;
+    if (typeof v === "string") return norm(v).length > 0;
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === "object") return Object.keys(v).length > 0;
+    return true;
+  }
+
+  function schemaHasAny(node, names) {
+    for (var i = 0; i < names.length; i++) { if (hasSchemaProp(node, names[i])) return true; }
+    return false;
+  }
+
+  /**
+   * JSON-LD를 @type별로 묶어 핵심(required)·권장(optional) 속성이 실제로 적혀 있는지 정리한다.
+   * 같은 그룹에 여러 노드가 있으면 핵심 속성이 가장 많이 채워진 노드를 대표로 삼는다.
+   */
+  function schemaProfile(parsed) {
+    var nodes = collectSchemaNodes(parsed);
+    var groups = [], missingAll = [];
+    SCHEMA_GROUPS.forEach(function (def) {
+      var best = null;
+      nodes.forEach(function (n) {
+        var hit = n.types.filter(function (t) { return def.types.indexOf(t) >= 0; });
+        if (!hit.length) return;
+        var node = n.node;
+        var present = [], missing = [];
+        def.required.forEach(function (req) {
+          var names = (def.alts && def.alts[req]) || [req];
+          if (schemaHasAny(node, names)) present.push(req); else missing.push(req);
+        });
+        if (def.id === "faq") {
+          var me = node.mainEntity;
+          var arr = Array.isArray(me) ? me : (me ? [me] : []);
+          var answered = arr.filter(function (q) {
+            return q && typeof q === "object" && q.acceptedAnswer && hasSchemaProp(q.acceptedAnswer, "text");
+          }).length;
+          if (arr.length && answered < arr.length) missing.push("acceptedAnswer");
+        }
+        var optionalMissing = [];
+        (def.optional || []).forEach(function (p) { if (!hasSchemaProp(node, p)) optionalMissing.push(p); });
+        var g = {
+          id: def.id, type: hit[0], types: hit,
+          required: def.required.slice(), present: present, missing: missing,
+          optional: (def.optional || []).slice(), optionalMissing: optionalMissing,
+        };
+        if (def.id === "faq") { g.questionCount = arr.length; g.answeredCount = answered; }
+        if (!best || missing.length < best.missing.length) best = g;
+      });
+      if (best) {
+        groups.push(best);
+        best.missing.forEach(function (p) { missingAll.push(best.type + "." + p); });
+      }
+    });
+    return { groups: groups, missing: missingAll, nodeCount: nodes.length };
+  }
+
   /* ------------------------------------------------------------ the checks */
   /**
    * 각 체크: id, cat, weight, run(facts) -> {status, ratio, evidence}
@@ -455,11 +598,30 @@
     {
       id: "schema_contact_facts", cat: "schema", w: 2,
       run: function (f) {
+        if (f.jsonld.count === 0) return { status: "fail", ratio: 0, evidence: {} };
         var raw = f.jsonldRaw;
         var hit = CONTACT_FACTS.filter(function (k) { return new RegExp('"' + k + '"\\s*:', "i").test(raw); });
-        return hit.length
-          ? { status: "pass", ratio: 1, evidence: { facts: hit.slice(0, 4) } }
-          : { status: "fail", ratio: 0, evidence: {} };
+        var groups = (f.schemaProfile && f.schemaProfile.groups) || [];
+        var total = 0, met = 0, missing = [], found = [];
+        groups.forEach(function (g) {
+          total += g.required.length;
+          met += g.required.length - g.missing.length;
+          g.missing.forEach(function (p) { missing.push(g.type + "." + p); });
+          found.push(g.type);
+        });
+        // ① 연락·위치 사실 존재 여부 + ② 업종 타입별 핵심 속성 충족률을 반반씩 본다.
+        //    (업종 타입이 하나도 없으면 ①만으로 평가한다 — 과장 없이 읽힌 것만 판정)
+        var contactRatio = hit.length ? 1 : 0;
+        var propRatio = total ? met / total : null;
+        var ratio = propRatio === null ? contactRatio : (contactRatio + propRatio) / 2;
+        var status = ratio >= 1 ? "pass" : ratio > 0 ? "partial" : "fail";
+        return {
+          status: status, ratio: ratio,
+          evidence: {
+            facts: hit.slice(0, 4), groups: found.slice(0, 8),
+            missing: missing.slice(0, 12), total: total, met: met,
+          },
+        };
       },
     },
 
@@ -706,6 +868,7 @@
       dates: dates,
       siteName: norm(metas.byProp["og:site_name"] || metas.byName["application-name"] || ""),
       schemaFacts: schemaFacts(jsonldRaw),
+      schemaProfile: schemaProfile(jsonld.parsed),
       signals: { analytics: analytics },
     };
   }
@@ -859,6 +1022,7 @@
         analytics: facts.signals.analytics,
         siteName: facts.siteName,
         schemaFacts: facts.schemaFacts,
+        schemaProfile: facts.schemaProfile,
         faqPairs: (facts.faqPairs || []).slice(0, 5),
         keyLinks: buildKeyLinks(facts.anchors || [], input.url || facts.canonical || "", facts.title),
         robotsBlocked: facts.robots.blocked || [],
@@ -1316,6 +1480,7 @@
     });
     items.push({
       key: "jsonld", status: jStatus, reason: jReason, missing: missing, invalid: invalid,
+      propMissing: ((facts.schemaProfile && facts.schemaProfile.missing) || []).slice(0, 12),
       faqSource: faqSource, faqCount: faqPairs.length,
       where: "모든 페이지의 <head> 안", filename: "head-jsonld.html",
       code: jsonBlocks.map(function (b) { return b.text; }).join("\n\n"),
@@ -1340,7 +1505,8 @@
     _internals: {
       parseRobots: parseRobots, robotsVerdict: robotsVerdict, llmsVerdict: llmsVerdict,
       sitemapVerdict: sitemapVerdict, extractJsonLd: extractJsonLd, visibleText: visibleText,
-      gradeOf: gradeOf, schemaFacts: schemaFacts, CHECK_DEFS: CHECK_DEFS, CATS: CATS, AI_BOTS: AI_BOTS,
+      gradeOf: gradeOf, schemaFacts: schemaFacts, schemaProfile: schemaProfile,
+      SCHEMA_GROUPS: SCHEMA_GROUPS, CHECK_DEFS: CHECK_DEFS, CATS: CATS, AI_BOTS: AI_BOTS,
     },
   };
 });

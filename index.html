@@ -79,7 +79,8 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "KRW"
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock"
       },
       "publisher": { "@id": "https://ongyeol-audit.onrender.com/#org" }
     },
@@ -355,6 +356,27 @@
   .fact .k{font-family:'Barlow Condensed',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
   .fact .v{font-size:12px;color:var(--ink);margin-top:1px;word-break:break-word;line-height:1.45}
 
+  .schema{border:1px solid var(--rule);border-radius:5px;background:var(--card);padding:12px 13px}
+  .sp-types{margin:0 0 8px;line-height:1.9}
+  .sp-k{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-right:6px}
+  .sp-tag{display:inline-block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;background:#F4F1E9;border:1px solid var(--rule-2);border-radius:3px;padding:1px 5px;margin:2px 3px 2px 0;color:var(--ink-2)}
+  .sp-groups{display:grid;gap:8px}
+  .sp-card{border-top:1px solid var(--rule-2);padding-top:8px}
+  .sp-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .sp-name{font-size:12.5px;font-weight:700;color:var(--ink)}
+  .sp-type{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;color:var(--ink-3)}
+  .sp-badge{display:inline-block;font-size:10px;font-weight:700;padding:1.5px 6px;border-radius:3px;white-space:nowrap}
+  .sp-badge.pass{background:var(--green-soft);color:var(--green)}
+  .sp-badge.partial{background:var(--sand-soft);color:#7C5F22}
+  .sp-badge.fail{background:var(--red-soft);color:var(--red)}
+  .sp-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:3px 0}
+  .sp-chip{display:inline-block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;border-radius:3px;padding:1px 5px}
+  .sp-chip.ok{background:var(--green-soft);color:var(--green)}
+  .sp-chip.miss{background:var(--red-soft);color:var(--red)}
+  .sp-chip.opt{background:#F4F1E9;color:var(--ink-3)}
+  .sp-miss{font-size:11px;color:var(--red);margin-top:2px;line-height:1.5}
+  .sp-empty{font-size:12px;color:var(--ink-3);margin:2px 0}
+
   .gtabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin:4px 0 12px;overflow-x:auto}
   .gtab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:inherit;font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-weight:600}
   .gtab.on{color:var(--green);border-bottom-color:var(--green)}
@@ -460,7 +482,7 @@
     <p class="eyebrow" data-i18n="meta.brandline">온결랩 · GEO/AEO 셀프 진단</p>
     <h1 data-i18n="ui.hero">우리 사이트가 AI에게 어떻게 보이는지, 60초 안에.</h1>
     <p class="sub" data-i18n="ui.heroSub">주소를 넣으면 ChatGPT·퍼플렉시티가 인용할 근거 층(구조화 데이터·llms.txt·robots·메타·FAQ)을 점검하고, 바로 붙일 코드까지 만들어 드립니다. 가입 없음, 무료.</p>
-    <div class="guide-cta"><a href="guide.html" data-i18n="ui.guideCta">무료 실전 가이드 — AI 검색(ChatGPT·Perplexity·네이버 Cue)에 인용되는 페이지 체크리스트 7가지</a><br><span class="gc-sub" data-i18n="ui.guideCtaSub">robots.txt AI 봇 허용 기준 · JSON-LD 3종(@graph) 붙여넣기 방법</span></div>
+    <div class="guide-cta"><a href="guide.html" data-i18n="ui.guideCta">무료 실전 가이드 — AI 검색(ChatGPT·Perplexity·네이버 Cue)에 인용되는 페이지 체크리스트 7가지</a><br><span class="gc-sub" data-i18n="ui.guideCtaSub">robots.txt AI 봇 허용 기준 · JSON-LD 3종(@graph) 붙여넣기 방법</span><br><a href="guide.html#industries" data-i18n="ui.guideIndustryCta">업종별 10분 GEO 적용 체크리스트 — 로컬 카페·숙소·매장 / 뷰티·리빙 이커머스 / B2B SaaS·전문서비스</a></div>
   </section>
 
   <section class="panel" id="input-panel">

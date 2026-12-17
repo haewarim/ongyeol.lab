@@ -90,7 +90,13 @@
       case "jsonld_valid": return e.invalid ? "오류 " + e.invalid + "개" : "오류 없음";
       case "schema_core_entity":
       case "schema_page_types": return (e.types || e.found || []).join(", ") || t("ui.none");
-      case "schema_contact_facts": return (e.facts || []).join(", ");
+      case "schema_contact_facts": {
+        var bits = [];
+        if (e.facts && e.facts.length) bits.push(e.facts.join(", "));
+        if (e.missing && e.missing.length) bits.push("빠짐: " + e.missing.join(", "));
+        else if (e.groups && e.groups.length) bits.push(e.groups.join(", ") + " · " + t("ui.schemaAllPresent"));
+        return bits.join(" · ");
+      }
       case "h1": return (e.count || 0) + "개" + (e.value ? " · “" + e.value + "”" : "");
       case "h2_structure": return (e.count || 0) + "개";
       case "text_length": return (e.chars || 0).toLocaleString() + "자";
@@ -287,6 +293,7 @@
       else if (it.reason === "context") out.push(t("fixKit.jsonldIssueContext"));
       if (it.faqSource === "page") out.push(t("fixKit.jsonldIssueFaqPage"));
       if (it.faqSource === "starter") out.push(t("fixKit.jsonldIssueFaqStarter"));
+      if (it.propMissing && it.propMissing.length) out.push(t("fixKit.jsonldIssueProps", { props: it.propMissing.join(", ") }));
       if (!out.length) out.push(t("fixKit.jsonldIssueOk"));
       return out.join(" ");
     }
@@ -336,14 +343,63 @@
       esc(state.lang === "en" ? "pts" : "점") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
 
+  function schemaBlock(res) {
+    var f = res.facts || {};
+    var types = f.jsonldTypes || [];
+    var prof = f.schemaProfile || { groups: [] };
+    var groups = prof.groups || [];
+    var head = '<h3 class="sec"><span class="n">04</span>' + esc(t("ui.schemaDetail")) + '</h3>' +
+      '<p class="lead">' + esc(t("ui.schemaDetailLead")) + '</p>';
+    var body;
+    if (!f.jsonldCount) {
+      body = '<p class="sp-empty">' + esc(t("ui.schemaNone")) + '</p>';
+    } else {
+      var tags = types.map(function (x) { return '<span class="sp-tag">' + esc(x) + '</span>'; }).join("");
+      body = '<div class="sp-types"><span class="sp-k">' + esc(t("ui.schemaTypes")) + '</span>' +
+        (tags || esc(t("ui.none"))) + '</div>';
+      if (!groups.length) {
+        body += '<p class="sp-empty">' + esc(t("ui.schemaNoGroups")) + '</p>';
+      } else {
+        body += '<div class="sp-groups">' + groups.map(function (g) {
+          var req = g.required || [], miss = g.missing || [];
+          var ratio = req.length ? (req.length - miss.length) / req.length : 0;
+          var st = !miss.length ? "pass" : ratio > 0 ? "partial" : "fail";
+          var chips = req.map(function (p) {
+            var bad = miss.indexOf(p) >= 0;
+            return '<span class="sp-chip ' + (bad ? "miss" : "ok") + '">' + (bad ? "✗ " : "✓ ") + esc(p) + '</span>';
+          }).join("");
+          var opt = (g.optionalMissing || []).slice(0, 4).map(function (p) {
+            return '<span class="sp-chip opt">' + esc(p) + '</span>';
+          }).join("");
+          var extra = "";
+          if (g.questionCount != null) extra += '<div class="sp-row"><span class="sp-k">FAQ</span><span class="sp-chip ok">' +
+            esc(t("ui.schemaQuestionCount", { n: g.questionCount, a: g.answeredCount })) + '</span></div>';
+          if (opt) extra += '<div class="sp-row"><span class="sp-k">' + esc(t("ui.schemaPropsOptional")) + '</span>' + opt + '</div>';
+          var missLine = miss.length ? '<div class="sp-miss">' + esc(t("ui.schemaMissing")) + ': ' + esc(miss.join(", ")) + '</div>' : '';
+          return '<div class="sp-card" data-group="' + esc(g.id) + '" data-status="' + st + '">' +
+            '<div class="sp-hd"><span class="sp-name">' + esc(t("ui.schemaGroup_" + g.id)) + '</span>' +
+            '<span class="sp-type">' + esc((g.types || [g.type]).join(" / ")) + '</span>' +
+            '<span class="sp-badge ' + st + '">' + esc(t("status." + st)) + '</span></div>' +
+            '<div class="sp-row"><span class="sp-k">' + esc(t("ui.schemaPropsRequired")) + '</span>' + chips + '</div>' +
+            missLine + extra + '</div>';
+        }).join("") + '</div>';
+      }
+    }
+    return head + '<div class="schema">' + body +
+      '<p class="note">' + esc(t("ui.schemaNote")) + '</p>' +
+      '<p class="note"><a href="guide.html#industries">' + esc(t("ui.schemaGuide")) + '</a></p></div>';
+  }
+
   function factsBlock(res) {
     var f = res.facts;
+    var jtypes = f.jsonldTypes || [];
+    var jtypeText = jtypes.slice(0, 12).join(", ") + (jtypes.length > 12 ? " +" + (jtypes.length - 12) : "");
     var items = [
       [t("ui.fTitle"), f.title],
       [t("ui.fDesc"), f.description],
       [t("ui.fLang"), f.lang],
       [t("ui.fCanonical"), f.canonical],
-      [t("ui.fJsonld"), f.jsonldCount + (f.jsonldTypes.length ? " · " + f.jsonldTypes.slice(0, 6).join(", ") : "")],
+      [t("ui.fJsonld"), f.jsonldCount + (jtypes.length ? " · " + jtypeText : "")],
       [t("ui.fH1"), f.h1[0] || ""],
       [t("ui.fText"), f.textLength.toLocaleString() + (state.lang === "en" ? " chars" : "자")],
       [t("ui.fRobots"), (f.robotsBlocked || []).length ? f.robotsBlocked.join(", ") : t("ui.none")],
@@ -351,7 +407,7 @@
       [t("ui.fSitemap"), f.sitemapState === "unknown" ? t("ui.unknownShort") : sitemapLabel(f.sitemapState)],
       [t("ui.fAnalytics"), (f.analytics || []).join(", ") || t("ui.none")],
     ];
-    return '<h3 class="sec"><span class="n">04</span>' + esc(t("ui.factTitle")) + '</h3>' +
+    return '<h3 class="sec"><span class="n">05</span>' + esc(t("ui.factTitle")) + '</h3>' +
       '<div class="facts">' + items.map(function (it) {
         return '<div class="fact"><div class="k">' + esc(it[0]) + '</div><div class="v">' +
           esc(it[1] || t("ui.none")) + '</div></div>';
@@ -458,7 +514,7 @@
   }
 
   function generatorsBlock(res) {
-    if (!res) return '<h3 class="sec"><span class="n">05</span>' + esc(t("ui.generators")) +
+    if (!res) return '<h3 class="sec"><span class="n">06</span>' + esc(t("ui.generators")) +
       '</h3><p class="lead">' + esc(t("ui.genEmpty")) + '</p>';
     var src = genSources(res);
     var tabs = [
@@ -479,7 +535,7 @@
       '<div class="gbody" data-gbody="meta" hidden>' + codeBox("<head> 블록", "", src.meta) +
         '<p class="note">' + esc(t("gen.metaNote")) + '</p></div>';
 
-    return '<h3 class="sec"><span class="n">05</span>' + esc(t("ui.generators")) + '</h3>' +
+    return '<h3 class="sec"><span class="n">06</span>' + esc(t("ui.generators")) + '</h3>' +
       '<p class="lead">' + esc(t("ui.generatorsSub", { name: "" })) + '</p>' +
       generatorForm(res) +
       '<div class="gtabs">' + tabBtns + '</div>' + body;
@@ -508,7 +564,7 @@
       '</div>';
 
     el.innerHTML = head + scoreBlock(res) + summary + shareBlock(res) +
-      fixesBlock(res) + fixKitBlock(res) + checklistBlock(res) + factsBlock(res) + generatorsBlock(res) +
+      fixesBlock(res) + fixKitBlock(res) + checklistBlock(res) + schemaBlock(res) + factsBlock(res) + generatorsBlock(res) +
       disclaim + next + actions;
     show(el, true);
     wireResult();
@@ -776,6 +832,14 @@
       '.ev{font-family:ui-monospace,monospace;font-size:10px;color:#868C90}.act{font-size:11px;color:#5D6469}.w{text-align:right;font-family:ui-monospace,monospace;font-size:10.5px;color:#868C90;white-space:nowrap}' +
       'pre{background:#FCFBF7;border:1px solid #E2DED4;border-radius:4px;padding:9px;font-size:10.5px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}' +
       '.disclaim{border-left:3px solid #1D5C4A;background:#E8F0EC;padding:10px 12px;font-size:11.5px;margin-top:18px}' +
+      '.schema{border:1px solid #E2DED4;border-radius:4px;padding:9px 11px;margin-bottom:8px;font-size:11.5px;break-inside:avoid}' +
+      '.sp-types{margin-bottom:7px}.sp-k{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#868C90;font-weight:700;margin-right:5px}' +
+      '.sp-tag{display:inline-block;font-size:10px;font-family:ui-monospace,monospace;background:#F4F1E9;border-radius:3px;padding:1px 5px;margin:2px 3px 2px 0}' +
+      '.sp-card{border-top:1px solid #EFEBE2;padding:6px 0}.sp-hd{margin-bottom:3px}.sp-type{font-family:ui-monospace,monospace;font-size:10px;color:#5D6469;margin:0 5px}' +
+      '.sp-badge{font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;background:#E8F0EC;color:#1D5C4A}' +
+      '.sp-chip{display:inline-block;font-family:ui-monospace,monospace;font-size:10px;border-radius:3px;padding:1px 5px;margin:2px 3px 2px 0}' +
+      '.sp-chip.ok{background:#E8F0EC;color:#1D5C4A}.sp-chip.miss{background:#F7E6E2;color:#9E2B1F}.sp-chip.opt{background:#F4F1E9;color:#868C90}' +
+      '.sp-miss{color:#9E2B1F;font-size:10.5px}.sp-empty{color:#868C90;font-size:11px}' +
       '.fix{border:1px solid #E2DED4;border-left:3px solid #B08A3E;padding:9px 11px;margin-bottom:6px;font-size:12px}' +
       'footer{margin-top:22px;border-top:1px solid #E2DED4;padding-top:8px;font-size:10.5px;color:#868C90}' +
       '@media print{@page{size:A4;margin:14mm}pre{font-size:8.5pt}}' +
@@ -794,6 +858,7 @@
       }).join("") +
       kitHtml +
       '<h2>' + esc(t("ui.checklist")) + '</h2><table>' + rows + '</table>' +
+      schemaBlock(res) +
       code +
       '<div class="disclaim"><b>' + esc(t("ui.disclaimerTitle")) + '</b><br>' + esc(t("ui.disclaimer")) + '</div>' +
       '<footer><b>온결랩 Ongyeol Lab</b> · ongyeollab.official@gmail.com</footer>' +
@@ -1407,6 +1472,7 @@
       shareMarkdown: shareMarkdown,
       sharePlain: sharePlain,
       fixKitBlock: fixKitBlock,
+      schemaBlock: schemaBlock,
       fixKitIssue: fixKitIssue,
       fixKitItems: fixKitItems,
       copyText: copyText,
