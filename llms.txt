@@ -35,12 +35,15 @@
   같은 채점 엔진으로 동작하며 결과는 같습니다.
 - 실전 가이드: AI 검색 인용 체크리스트 7가지, GEO와 SEO의 차이, robots.txt AI 봇 기준, JSON-LD 3종(@graph) 붙여넣기 방법,
   업종별 10분 GEO 적용 체크리스트 3종(로컬 카페·숙소·매장 / 뷰티·리빙 이커머스 / B2B SaaS·전문서비스)
+- 실전 템플릿: 업종 4종(SaaS·이커머스·로컬·블로그)의 JSON-LD·llms.txt·robots.txt 복사용 템플릿과,
+  같은 페이지를 개선 전 34점에서 97점까지 올린 항목별 실측 표(2026-12-18). 예제 페이지로 잰 값이며 고객 사례가 아님
 
 ## 링크
 
 - [진단 도구 열기](https://ongyeol-audit.onrender.com/)
 - [AI 검색 인용 가이드](https://ongyeol-audit.onrender.com/guide.html)
 - [업종별 10분 체크리스트](https://ongyeol-audit.onrender.com/guide.html#industries)
+- [복사용 템플릿·실측 사례](https://ongyeol-audit.onrender.com/templates.html)
 - [개인정보처리방침](https://ongyeol-audit.onrender.com/privacy.html)
 - [자주 묻는 질문](https://ongyeol-audit.onrender.com/#faq-h)
 - [이 도구가 재는 것](https://ongyeol-audit.onrender.com/#measure-h)
