@@ -68,7 +68,7 @@
       "mainEntityOfPage": "https://ongyeol-audit.onrender.com/guide.html",
       "inLanguage": "ko",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-22",
       "author": { "@id": "https://ongyeol-audit.onrender.com/#org" },
       "publisher": { "@id": "https://ongyeol-audit.onrender.com/#org" },
       "isAccessibleForFree": true
@@ -242,6 +242,7 @@
   .faq details:first-of-type{border-top:1px solid var(--rule-2)}
   .faq summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;line-height:1.45}
   .faq summary::-webkit-details-marker{display:none}
+  .faq summary h3{display:inline; font:inherit; margin:0; letter-spacing:inherit; color:inherit}
   .faq summary::before{content:'Q ';color:var(--sand);font-weight:800;margin-right:2px}
   .faq details p{margin:8px 0 0;font-size:13.5px;color:var(--ink-2);max-width:68ch}
   .faq details[open] summary{color:var(--green)}
@@ -280,7 +281,7 @@
     <p class="eyebrow">무료 실전 가이드 · GEO · AEO</p>
     <h1>AI 검색에 인용되는 페이지, 체크리스트 7가지</h1>
     <p class="sub">ChatGPT·퍼플렉시티·네이버 Cue가 답을 만들 때 근거로 삼는 층을 7가지로 정리했습니다. robots.txt AI 봇 허용·차단 기준과 JSON-LD 3종(@graph) 붙여넣기 방법까지, 오늘 바로 할 수 있는 순서로 적었습니다.</p>
-    <p class="meta-line">최종 갱신 2026-12-18 · 읽는 시간 약 10분 · 무료 · 가입 없음</p>
+    <p class="meta-line">최종 갱신 2026-12-22 · 읽는 시간 약 10분 · 무료 · 가입 없음</p>
   </header>
 
   <nav class="toc" aria-label="목차">
@@ -582,39 +583,39 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
   <section class="faq" aria-labelledby="faq">
     <h2 id="faq"><span class="n">06</span>자주 묻는 질문</h2>
     <details open>
-      <summary>이 체크리스트만 지키면 AI 검색에 인용되나요?</summary>
+      <summary><h3>이 체크리스트만 지키면 AI 검색에 인용되나요?</h3></summary>
       <p>아니요. 체크리스트는 AI가 답을 만들 때 근거로 삼기 쉬운 조건을 갖추는 일이지 노출이나 인용을 보장하지 않습니다. 실제 인용 여부는 질문, 경쟁 문서, 모델과 시점에 따라 달라집니다.</p>
     </details>
     <details>
-      <summary>robots.txt에서 GPTBot을 막으면 구글 검색에도 안 나오나요?</summary>
+      <summary><h3>robots.txt에서 GPTBot을 막으면 구글 검색에도 안 나오나요?</h3></summary>
       <p>GPTBot은 OpenAI의 크롤러이고 구글 검색을 담당하는 Googlebot과 별개입니다. 다만 Google-Extended는 Gemini 학습 등에 대한 설정이라 구글 검색 크롤링과 다르게 동작하므로, 둘을 같은 줄로 생각하고 함께 막지 않도록 주의해야 합니다.</p>
     </details>
     <details>
-      <summary>JSON-LD는 꼭 한 블록으로 넣어야 하나요?</summary>
+      <summary><h3>JSON-LD는 꼭 한 블록으로 넣어야 하나요?</h3></summary>
       <p>꼭 그렇지는 않습니다. @graph로 한 블록에 담는 것이 관리하기 좋은 권장 사례이고, 여러 개의 script 블록으로 나누어 넣어도 동작합니다. 중요한 것은 유효한 JSON이고 페이지의 보이는 내용과 사실이 같아야 한다는 점입니다.</p>
     </details>
     <details>
-      <summary>FAQPage 스키마를 넣으면 검색 결과에 FAQ가 보이나요?</summary>
+      <summary><h3>FAQPage 스키마를 넣으면 검색 결과에 FAQ가 보이나요?</h3></summary>
       <p>구글은 일반 사이트의 FAQ 리치 결과 노출을 크게 줄였습니다. FAQPage 스키마를 넣는 목적은 검색 화면 장식이 아니라 AI가 질문과 답을 정확히 읽고 인용하게 하는 것입니다. 화면에 보이지 않는 질문을 스키마에만 넣으면 안 됩니다.</p>
     </details>
     <details>
-      <summary>llms.txt가 없으면 얼마나 손해인가요?</summary>
+      <summary><h3>llms.txt가 없으면 얼마나 손해인가요?</h3></summary>
       <p>온결랩 진단 기준으로 llms.txt는 100점 중 9점 항목입니다. 구글 공식 표준은 아니지만 AI 크롤러가 사이트 요약과 주요 페이지를 빠르게 읽도록 제안된 관례이며, 없어도 다른 항목이 갖춰지면 인용될 수 있습니다.</p>
     </details>
     <details>
-      <summary>GEO와 SEO는 무엇이 다른가요?</summary>
+      <summary><h3>GEO와 SEO는 무엇이 다른가요?</h3></summary>
       <p>SEO는 검색 결과 목록에서의 순위와 클릭을, GEO는 AI가 만든 답변 안에서의 인용과 언급을 겨냥합니다. 페이지·키워드 단위로 재는 SEO와 달리 GEO는 질문과 사실(엔티티) 단위로 읽히므로, 구조화 데이터와 질문에 답하는 문장이 더 중요해집니다.</p>
     </details>
     <details>
-      <summary>SEO만 잘하면 GEO는 필요 없나요?</summary>
+      <summary><h3>SEO만 잘하면 GEO는 필요 없나요?</h3></summary>
       <p>아닙니다. 색인되지 않은 페이지는 AI도 인용할 근거로 삼기 어렵기 때문에 SEO는 GEO의 전제입니다. 다만 순위가 높아도 스키마·FAQ·llms.txt가 없으면 AI가 읽을 사실이 부족해 인용 후보에서 밀릴 수 있습니다.</p>
     </details>
     <details>
-      <summary>GEO 효과는 어떻게 확인하나요?</summary>
+      <summary><h3>GEO 효과는 어떻게 확인하나요?</h3></summary>
       <p>인용 여부는 모델과 시점마다 달라 한 숫자로 재기 어렵습니다. 실무에서는 같은 질문을 여러 AI에 정기적으로 던져 브랜드 언급을 기록하는 방법과, 근거 층(크롤 허용·구조화 데이터·FAQ·llms.txt)을 점수로 점검하는 방법을 함께 씁니다. 온결랩 무료 진단은 뒤쪽만 잽니다.</p>
     </details>
     <details>
-      <summary>업종별로 무엇부터 손대야 하나요?</summary>
+      <summary><h3>업종별로 무엇부터 손대야 하나요?</h3></summary>
       <p>로컬 카페·숙소·매장은 LocalBusiness 계열의 address·openingHours·telephone, 뷰티·리빙 이커머스는 Product·Offer의 price·availability, B2B SaaS·전문서비스는 Organization·Service와 Article의 author·datePublished부터 채웁니다. 이 가이드의 05절 ‘업종별 10분 GEO 적용 체크리스트 3종’에 순서대로 정리해 두었습니다.</p>
     </details>
   </section>
@@ -657,7 +658,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
 
   <footer class="foot">
     <b>온결랩 Ongyeol Lab</b> · <a href="index.html">무료 진단 도구</a> · <a href="templates.html">템플릿과 사례</a> · <a href="privacy.html">개인정보처리방침</a> · 문의 <a href="mailto:ongyeollab.official@gmail.com">ongyeollab.official@gmail.com</a><br>
-    최종 갱신 2026-12-18 · 무료 · 가입 없음. 이 가이드는 일반적인 정보 제공용이며, 특정 사이트의 순위나 AI 인용을 보장하지 않습니다.
+    최종 갱신 2026-12-22 · 무료 · 가입 없음. 이 가이드는 일반적인 정보 제공용이며, 특정 사이트의 순위나 AI 인용을 보장하지 않습니다.
   </footer>
 </main>
 
