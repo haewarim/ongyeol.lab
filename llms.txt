@@ -9,7 +9,8 @@
 
 ## 무엇을 재나
 
-- AI 크롤 접근: robots.txt의 AI 봇(GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등) 허용 여부, llms.txt, sitemap.xml
+- AI 크롤 접근 25점: robots.txt 4, AI 봇(GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등) 허용 12, llms.txt 4, sitemap.xml 5
+  (2026-12-22 개정 — llms.txt는 공개된 순위·인용 신호 문서가 없어 9→4, 비운 5점은 문서화된 접근 신호인 AI 크롤러 허용 8→12·sitemap 4→5로 이동)
 - 구조화 데이터: JSON-LD 문법과 Organization·LocalBusiness·Product·FAQPage·Article·Breadcrumb 같은 핵심 엔티티, 발견된 @type 목록, 업종별 핵심 속성
   (LocalBusiness address·openingHours·telephone, Product·Offer price·availability, Article·BlogPosting author·datePublished)
 - 메타·공유 카드: title·description 길이, canonical, lang, viewport, og:image, twitter:card
@@ -36,7 +37,7 @@
 - 실전 가이드: AI 검색 인용 체크리스트 7가지, GEO와 SEO의 차이, robots.txt AI 봇 기준, JSON-LD 3종(@graph) 붙여넣기 방법,
   업종별 10분 GEO 적용 체크리스트 3종(로컬 카페·숙소·매장 / 뷰티·리빙 이커머스 / B2B SaaS·전문서비스)
 - 실전 템플릿: 업종 4종(SaaS·이커머스·로컬·블로그)의 JSON-LD·llms.txt·robots.txt 복사용 템플릿과,
-  같은 페이지를 개선 전 34점에서 97점까지 올린 항목별 실측 표(2026-12-18). 예제 페이지로 잰 값이며 고객 사례가 아님
+  같은 페이지를 개선 전 35점에서 97점까지 올린 항목별 실측 표(2026-12-18 · 배점은 2026-12-22 개정 기준). 예제 페이지로 잰 값이며 고객 사례가 아님
 
 ## 링크
 

@@ -486,7 +486,13 @@
    * status: pass | partial | fail | unknown
    */
   var CHECK_DEFS = [
-    /* ---- crawl : 25 ---- */
+    /* ---- crawl : 25 ----
+     * 2026-12-22 개정(미션 89호): llms.txt는 커뮤니티 관례(llmstxt.org)로 공개된
+     * 순위·인용 신호 문서가 없어 배점을 9 → 4로 낮췄다(구조 게이트는 그대로).
+     * 비워진 5점은 문서화된 동작에 근거한 항목으로 옮겼다 — AI 크롤러 허용
+     * (robots.txt의 GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot 등, 각 제공자 공개
+     * 문서 + RFC 9309) 8 → 12, sitemap(sitemaps.org) 4 → 5. 합계 25점은 그대로다.
+     */
     {
       id: "robots_exists", cat: "crawl", w: 4,
       run: function (f) {
@@ -496,7 +502,7 @@
       },
     },
     {
-      id: "robots_ai_allowed", cat: "crawl", w: 8,
+      id: "robots_ai_allowed", cat: "crawl", w: 12,
       run: function (f) {
         if (f.robots.state === "unknown") return { status: "unknown", ratio: 0, evidence: {} };
         if (f.robots.state === "missing") return { status: "pass", ratio: 1, evidence: { note: "robots.txt 없음 = 제한 없음과 같음" } };
@@ -512,7 +518,7 @@
       },
     },
     {
-      id: "llms_txt", cat: "crawl", w: 9,
+      id: "llms_txt", cat: "crawl", w: 4,
       run: function (f) {
         var s = f.llms.state;
         if (s === "unknown") return { status: "unknown", ratio: 0, evidence: {} };
@@ -524,7 +530,7 @@
       },
     },
     {
-      id: "sitemap", cat: "crawl", w: 4,
+      id: "sitemap", cat: "crawl", w: 5,
       run: function (f) {
         var s = f.sitemap.state;
         if (s === "unknown") return { status: "unknown", ratio: 0, evidence: {} };

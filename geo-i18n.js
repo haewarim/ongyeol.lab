@@ -45,7 +45,7 @@
       guideCta: "무료 실전 가이드 — AI 검색(ChatGPT·Perplexity·네이버 Cue)에 인용되는 페이지 체크리스트 7가지",
       guideCtaSub: "robots.txt AI 봇 허용 기준 · JSON-LD 3종(@graph) 붙여넣기 방법",
       guideIndustryCta: "업종별 10분 GEO 적용 체크리스트 — 로컬 카페·숙소·매장 / 뷰티·리빙 이커머스 / B2B SaaS·전문서비스",
-      templateCta: "복사용 템플릿·실측 사례 — 업종별 JSON-LD·llms.txt·robots.txt 4종 (34점 → 97점 항목별 표)",
+      templateCta: "복사용 템플릿·실측 사례 — 업종별 JSON-LD·llms.txt·robots.txt 4종 (35점 → 97점 항목별 표)",
       guideFooter: "무료 실전 가이드",
       templateFooter: "템플릿과 사례",
       reset: "처음부터",
@@ -291,7 +291,7 @@
         "GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended는 허용하고, 닫을 경로만 골라 막습니다."],
       llms_txt: [
         "llms.txt 가 브랜드를 설명한다",
-        "llms.txt는 AI에게 주는 사이트 요약본입니다. 아임웹·카페24가 자동으로 만들지만 대부분 한 줄이거나 플랫폼 안내문이라 브랜드를 설명하지 못합니다.",
+        "llms.txt는 AI에게 주는 사이트 요약본이지만 공식 표준이나 순위·인용 신호로 문서화된 것은 아니라 배점이 작습니다(100점 중 4점). 아임웹·카페24가 자동으로 만들지만 대부분 한 줄이거나 플랫폼 안내문이라 브랜드를 설명하지 못합니다.",
         "브랜드 한 문장 + 핵심 페이지 링크 3~5개 + 주소·전화·영업시간 같은 확인된 사실을 담아 200자 이상으로 직접 씁니다."],
       sitemap: [
         "sitemap.xml 이 정상",
@@ -453,7 +453,7 @@
       guideCta: "Free field guide — the 7-point checklist for pages cited by AI search (ChatGPT · Perplexity · Naver Cue)",
       guideCtaSub: "robots.txt rules for AI bots · how to paste three JSON-LD types (@graph)",
       guideIndustryCta: "Industry 10-minute GEO checklists — local cafes, stays & shops / beauty & living e-commerce / B2B SaaS & professional services",
-      templateCta: "Copy-paste templates & a measured case — JSON-LD, llms.txt and robots.txt for four industries (34 → 97, item by item)",
+      templateCta: "Copy-paste templates & a measured case — JSON-LD, llms.txt and robots.txt for four industries (35 → 97, item by item)",
       guideFooter: "Free field guide",
       templateFooter: "Templates & case",
       reset: "Start over",
@@ -699,7 +699,7 @@
         "Allow GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended; block only paths you mean to close."],
       llms_txt: [
         "llms.txt explains the brand",
-        "llms.txt is the site summary written for AI. Imweb and Cafe24 generate one, but it is usually a single line or a platform notice that says nothing about you.",
+        "llms.txt is the site summary written for AI, but it is a community convention, not a documented ranking or citation signal — hence a small weight (4 of 100). Imweb and Cafe24 generate one, but it is usually a single line or a platform notice that says nothing about you.",
         "Write it yourself: a sentence on the brand, 3–5 key page links, and verified facts (address, phone, hours) — 200 characters or more."],
       sitemap: [
         "sitemap.xml works",
